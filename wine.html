@@ -660,7 +660,14 @@
     }
   }
   function bloomSpot(){
-    return [W*(0.10 + Math.random()*0.80), H*(0.10 + Math.random()*0.46)];
+    var cw = document.getElementById('cardwrap');
+    var r = cw ? cw.getBoundingClientRect() : null;
+    for (var i=0;i<14;i++){
+      var x = W*(0.10 + Math.random()*0.80), y = H*(0.10 + Math.random()*0.46);
+      if (!r) return [x,y];
+      if (x < r.left-56 || x > r.right+56 || y < r.top-56 || y > r.bottom+56) return [x,y];
+    }
+    return null;
   }
   var nextBloom = 0;
 
@@ -676,8 +683,8 @@
 
     if (!reduced && now > nextBloom){
       var s = bloomSpot();
-      burst(s[0], s[1], (W<620?1.9:2.9)*(0.8+Math.random()*0.6), Math.random() < 0.55);
-      if (Math.random() < 0.35){ var s2 = bloomSpot(); burst(s2[0], s2[1], 2.1, Math.random()<0.5); }
+      if (s) burst(s[0], s[1], (W<620?1.9:2.9)*(0.8+Math.random()*0.6), Math.random() < 0.55);
+      if (Math.random() < 0.35){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], 2.1, Math.random()<0.5); }
       nextBloom = now + 900 + Math.random()*1100;
     }
 
@@ -736,8 +743,8 @@
     if (!reduced){
       var r = sealBtn.getBoundingClientRect();
       burst(r.left + r.width/2, r.top + r.height/2, 1.7, true);
-      setTimeout(function(){ var s = bloomSpot(); burst(s[0], s[1], 3.2, false); }, 220);
-      setTimeout(function(){ var s2 = bloomSpot(); burst(s2[0], s2[1], 2.5, true); }, 620);
+      setTimeout(function(){ var s = bloomSpot(); if (s) burst(s[0], s[1], 3.2, false); }, 220);
+      setTimeout(function(){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], 2.5, true); }, 620);
     }
     setTimeout(function(){ layout(); }, 60);
   }
@@ -749,7 +756,7 @@
     body.classList.add('dawn');
     if (!reduced){
       for (var i=0;i<3;i++){
-        (function(k){ setTimeout(function(){ var s = bloomSpot(); burst(s[0], s[1], 3.4, k%2===0); }, k*420); })(i);
+        (function(k){ setTimeout(function(){ var s = bloomSpot(); if (s) burst(s[0], s[1], 3.4, k%2===0); }, k*420); })(i);
       }
     }
   }
