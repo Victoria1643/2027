@@ -458,8 +458,18 @@
 
   var COLS = ['#F3DE9E','#E9CB84','#FFF6D8','#F2A9B4','#D98A9E','#FFE9B0','#C8912F','#C4607A'];
   function burst(){
-    var cx = (0.14 + Math.random()*0.72) * innerWidth;
-    var cy = (0.08 + Math.random()*0.46) * innerHeight;
+    // keep bursts in the open air around the card, never across her words
+    var cardEl = document.querySelector('.card');
+    var r = cardEl ? cardEl.getBoundingClientRect() : {left:innerWidth*.3, right:innerWidth*.7, top:innerHeight*.2, bottom:innerHeight*.7};
+    var pad = 74;
+    var cx = innerWidth*0.5, cy = innerHeight*0.16, ok = false;
+    for (var t=0; t<24; t++){
+      var x = (0.05 + Math.random()*0.9) * innerWidth;
+      var y = (0.05 + Math.random()*0.62) * innerHeight;
+      if (x > r.left-pad && x < r.right+pad && y > r.top-pad && y < r.bottom+pad) continue;
+      cx = x; cy = y; ok = true; break;
+    }
+    if (!ok){ cx = (0.15 + Math.random()*0.7) * innerWidth; cy = Math.max(40, r.top*0.42); }
     var wide = innerWidth >= 620;
     var n = wide ? 156 : 96;
     var col = COLS[(Math.random()*COLS.length)|0];
