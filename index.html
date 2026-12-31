@@ -211,7 +211,7 @@
   /* ---------- midnight screen ---------- */
   .midnight{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:clamp(8px,2vh,24px);opacity:0;pointer-events:none;
-    transition:opacity 1.5s ease 1.2s;padding:6vh 3vw}
+    transition:opacity 1.5s ease 1.2s;padding:17vh 3vw 2vh}
   body.dawn .midnight{opacity:1}
   body.dawn .scene{opacity:0;transition:opacity 1s ease 1.2s;pointer-events:none}
   .glit{display:block;pointer-events:none;filter:drop-shadow(0 0 18px rgba(232,176,78,.26))}
@@ -738,33 +738,37 @@
         life:1, decay:0.045, w:6.5 + Math.random()*4, red: !warm });
     }
   }
-  function bloomSpot(){
-    var hr = null, yr = null;
-    var he = document.getElementById('gHero'); if (he) hr = he.getBoundingClientRect();
-    var ye = document.getElementById('gYear'); if (ye) yr = ye.getBoundingClientRect();
-    var best = null, bestPower = -1;
-    for (var i=0;i<36;i++){
-      var x = W*(0.10 + Math.random()*0.80);
-      var y = (i % 3 === 0) ? H*(0.64 + Math.random()*0.24) : H*(0.06 + Math.random()*0.24);
-      var edge = Math.min(x, W-x, y, H-y);
-      if (edge < 72) continue;
-      var dHero = 9999;
-      if (hr && hr.width > 4){
-        var dx = Math.max(hr.left - x, 0, x - hr.right);
-        var dy = Math.max(hr.top - y, 0, y - hr.bottom);
-        dHero = Math.sqrt(dx*dx + dy*dy);
-      }
-      if (dHero < 34) continue;
-      if (yr && yr.width > 4){
-        var ex = Math.max(yr.left - x, 0, x - yr.right);
-        var ey = Math.max(yr.top - y, 0, y - yr.bottom);
-        if (Math.sqrt(ex*ex + ey*ey) < 26) continue;
-      }
-      var power = Math.min(edge/110, (dHero-18)/84, 2.2);
-      if (power < 0.9) continue;
-      if (power > bestPower){ bestPower = power; best = [x, y, power]; }
+  var burstSlots = null, slotIdx = 0;
+  function rectDist(r, x, y){
+    if (!r || r.width < 4) return 9999;
+    var dx = Math.max(r.left - x, 0, x - r.right);
+    var dy = Math.max(r.top - y, 0, y - r.bottom);
+    return Math.sqrt(dx*dx + dy*dy);
+  }
+  function buildSlots(){
+    var arr = [], xs = [0.13, 0.31, 0.50, 0.69, 0.87], i;
+    for (i=0;i<xs.length;i++){
+      arr.push([xs[i], (i % 2) ? 0.20 : 0.11]);
+      arr.push([xs[(i+2)%5], (i % 2) ? 0.90 : 0.80]);
     }
-    return best;
+    for (var j=arr.length-1;j>0;j--){ var k=(Math.random()*(j+1))|0, t=arr[j]; arr[j]=arr[k]; arr[k]=t; }
+    return arr;
+  }
+  function bloomSpot(){
+    if (!burstSlots) burstSlots = buildSlots();
+    var hr = document.getElementById('gHero').getBoundingClientRect();
+    var yr = document.getElementById('gYear').getBoundingClientRect();
+    for (var t=0;t<burstSlots.length;t++){
+      slotIdx = (slotIdx + 1) % burstSlots.length;
+      var sl = burstSlots[slotIdx];
+      var x = W*(sl[0] + (Math.random()-0.5)*0.06);
+      var y = H*(sl[1] + (Math.random()-0.5)*0.05);
+      var room = Math.min(x, W-x, y, H-y) - 16;
+      room = Math.min(room, rectDist(hr,x,y) - 18, rectDist(yr,x,y) - 18);
+      var power = Math.min(2.2, room/55);
+      if (power >= 0.55) return [x, y, power];
+    }
+    return null;
   }
 
   var nextBloom = 0, dawnStart = 0;
@@ -795,7 +799,7 @@
       for (var k=B.length-1;k>=0;k--){
         var b = B[k];
         b.x += b.vx*dt; b.y += b.vy*dt;
-        b.vy += 0.013*dt; b.vx *= 0.984; b.vy *= 0.984;
+        b.vy += 0.010*dt; b.vx *= 0.972; b.vy *= 0.972;
         b.life -= b.decay*dt;
         if (b.life <= 0 || b.y > H+50 || b.x < -60 || b.x > W+60){ B.splice(k,1); continue; }
         var f = Math.max(0,b.life);
