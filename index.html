@@ -3,389 +3,524 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>شبّاك ٢٠٢٧ — A Window on 2027</title>
-<meta name="description" content="آخر ليلة في ٢٠٢٦، من شبّاك مفتوح على ٢٠٢٧.">
-<meta name="theme-color" content="#120710">
-<meta property="og:title" content="شبّاك ٢٠٢٧">
-<meta property="og:description" content="آخر ليلة في ٢٠٢٦، من شبّاك مفتوح على ٢٠٢٧.">
+<title>٣١ ديسمبر ٢٠٢٦ — تقويم</title>
+<meta name="description" content="آخر ورقة في تقويم ٢٠٢٦. عدّ تنازلي حتى ٢٠٢٧.">
+<meta name="theme-color" content="#141110">
+<meta property="og:title" content="٣١ ديسمبر ٢٠٢٦">
+<meta property="og:description" content="آخر ورقة في تقويم ٢٠٢٦.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#120710;
-    --night:#3A0E2E;
-    --sand:#F0DDC2;
-    --amber:#F6B44A;
-    --plum:#2A0A1B;
-    --glowA:rgba(140,28,54,.55);
-    --glowB:rgba(246,180,74,.10);
-    --lx:50%;
-    --ly:50%;
+    --desk:#12100E;
+    --desk2:#1E1A16;
+    --ink:#171310;
+    --ink-soft:#4A4038;
+    --paper:#F2E7D2;
+    --paper-hi:#FBF4E5;
+    --paper-lo:#E7DAC0;
+    --brick:#A6392A;
+    --brick-d:#7C281C;
+    --edge:108%;
+    --jag: polygon(0 5px,2.5% 2px,5% 7px,7.5% 3px,10% 6px,12.5% 1.5px,15% 7.5px,17.5% 3.5px,20% 5.5px,22.5% 2.5px,25% 8px,27.5% 4px,30% 6px,32.5% 1.5px,35% 7px,37.5% 3px,40% 5.5px,42.5% 2px,45% 8px,47.5% 4.5px,50% 6.5px,52.5% 2.5px,55% 7px,57.5% 3.5px,60% 5px,62.5% 1.5px,65% 8px,67.5% 4px,70% 6px,72.5% 2px,75% 7.5px,77.5% 3px,80% 5.5px,82.5% 2.5px,85% 8px,87.5% 4px,90% 6px,92.5% 1.5px,95% 7px,97.5% 3px,100% 5px,100% 100%,0 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   html{-webkit-text-size-adjust:100%}
   body{
-    background:var(--ink);
-    color:var(--sand);
-    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;
+    background:
+      radial-gradient(120% 80% at 50% 8%, #241F1A 0%, #17130F 42%, #0C0A08 100%);
+    color:var(--ink);
+    font-family:"Cairo",system-ui,sans-serif;
     overflow:hidden;
     -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  .stage{position:fixed;inset:0;overflow:hidden}
-
-  /* ---------- the dark room ---------- */
-  .wall{
-    position:absolute;inset:0;
-    background:radial-gradient(125% 95% at var(--lx) var(--ly), var(--night) 0%, #23091C 44%, var(--ink) 80%);
-    transition:background 1.6s linear;
-  }
-  .rays{
-    position:absolute;left:50%;top:52%;
-    width:200vmax;height:200vmax;
-    transform:translate(-50%,-50%);
-    background:repeating-conic-gradient(from 0deg at 50% 50%,
-      rgba(246,180,74,.055) 0deg 1.3deg, transparent 1.3deg 6.5deg);
-    -webkit-mask-image:radial-gradient(circle, transparent 10%, #000 22%, rgba(0,0,0,.35) 44%, transparent 60%);
-            mask-image:radial-gradient(circle, transparent 10%, #000 22%, rgba(0,0,0,.35) 44%, transparent 60%);
-    animation:spin 150s linear infinite;
-    opacity:.45;
-    pointer-events:none;
-  }
-  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-
-  .glow{
-    position:absolute;left:50%;top:52%;
-    width:min(150vw,1150px);height:min(150vw,1150px);
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, var(--glowA) 0%, var(--glowB) 40%, transparent 66%);
-    filter:blur(36px);
-    pointer-events:none;
-    animation:breathe 9s ease-in-out infinite;
-    transition:background 1.6s linear;
-  }
-  @keyframes breathe{
-    0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(.96)}
-    50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
   }
 
-  .grain{
-    position:absolute;inset:0;pointer-events:none;z-index:6;
-    opacity:.12;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  .desk{
+    position:fixed;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(12px,3.4vw,44px);
+    padding-top:max(clamp(12px,3.4vw,44px), env(safe-area-inset-top));
+    padding-bottom:max(clamp(12px,3.4vw,44px), env(safe-area-inset-bottom));
+  }
+  /* light falling on the desk from above */
+  .desk::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 40% at 50% 0%, rgba(255,238,208,.07), transparent 70%);
   }
 
-  /* ---------- layout ---------- */
-  .content{
-    position:relative;z-index:3;height:100%;
-    display:grid;grid-template-rows:auto 1fr auto;
-    align-items:center;justify-items:center;
-    padding:clamp(18px,4vw,48px);
-    padding-top:max(clamp(18px,4vw,48px), env(safe-area-inset-top));
-    padding-bottom:max(clamp(18px,4vw,48px), env(safe-area-inset-bottom));
-    gap:clamp(10px,2vh,26px);
-  }
-  .kicker{
-    display:flex;align-items:center;gap:14px;
-    font-size:clamp(12px,3.2vw,16px);
-    color:rgba(240,221,194,.82);
-    text-align:center;
-  }
-  .kicker i{
-    width:5px;height:5px;border-radius:50%;background:var(--amber);
-    box-shadow:0 0 12px 2px rgba(246,180,74,.65);
-    display:inline-block;flex:none;
+  /* dither the desk gradient so it never bands */
+  .desk::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* ---------- the window ---------- */
-  .windowwrap{
-    --h:min(64vh, 126vw);
-    height:var(--h);
-    width:calc(var(--h) * .714);
-    max-width:92vw;
+  /* ---------- the two stacked pages ---------- */
+  .stack{
     position:relative;
-    transition:opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.9,.2,1);
+    display:grid;
+    width:min(94vw, 560px);
   }
-  .window{
-    position:absolute;inset:0;
-    clip-path:url(#archClip);
-    background:
-      radial-gradient(74% 52% at 50% 18%, #FFFAF0 0%, #FFEECB 20%, #F9D294 46%, #EFAE5C 72%, #D9822F 100%),
-      linear-gradient(180deg, transparent 58%, rgba(140,28,54,.22) 100%);
-    background-blend-mode:normal,multiply;
-    box-shadow:0 0 130px 26px rgba(246,180,74,.20);
+  .stack > .page{grid-area:1 / 1}
+
+  .page{
+    position:relative;
+    display:flex;flex-direction:column;
+    min-height:min(78vh, 700px);
+    background:linear-gradient(178deg, var(--paper-hi) 0%, var(--paper) 42%, var(--paper-lo) 100%);
+    border-radius:2px;
+    padding:clamp(18px,4.4vw,38px) clamp(16px,4vw,34px) clamp(14px,3.6vw,28px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.55) inset,
+      0 -1px 0 rgba(0,0,0,.05) inset,
+      0 16px 34px -14px rgba(0,0,0,.55),
+      0 40px 60px -44px rgba(0,0,0,.6);
+    transform:rotate(-.35deg);
     overflow:hidden;
+    transition:box-shadow .8s ease, transform 1.4s cubic-bezier(.2,.8,.2,1);
   }
-  .window::after{
-    content:"";position:absolute;top:-45%;left:-70%;width:52%;height:190%;
-    transform:rotate(12deg);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
-    filter:blur(8px);
-    animation:sweep 13s ease-in-out infinite;
+  /* paper fibre + grain */
+  .page::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    opacity:.5;mix-blend-mode:multiply;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='.28'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(92deg, rgba(120,96,64,.035) 0 1px, transparent 1px 4px);
   }
-  @keyframes sweep{0%,64%{left:-70%}100%{left:130%}}
+  /* darkened edges of a printed sheet */
+  .page::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    box-shadow:inset 0 0 40px rgba(90,64,34,.12), inset 0 0 3px rgba(90,64,34,.18);
+  }
+  .page > *{position:relative;z-index:1}
 
-  .shadow{
-    position:absolute;inset:0;color:#2A0A1B;opacity:.30;
-    mix-blend-mode:multiply;pointer-events:none;filter:blur(.5px);
-  }
-  .shadow svg{display:block;width:100%;height:100%}
-
-  .motes{position:absolute;inset:0;pointer-events:none}
-  .mote{
-    position:absolute;border-radius:50%;
-    background:rgba(255,255,255,.85);
-    filter:blur(.6px);
-    animation:drift linear infinite;
-  }
-  @keyframes drift{
-    0%{transform:translateY(0) translateX(0);opacity:0}
-    12%{opacity:.75}
-    85%{opacity:.55}
-    100%{transform:translateY(-110px) translateX(14px);opacity:0}
+  /* punched holes */
+  .holes{position:absolute;top:clamp(8px,1.6vw,13px);left:0;right:0;display:flex;justify-content:center;gap:26%;z-index:2}
+  .holes i{
+    width:clamp(9px,2.2vw,12px);height:clamp(9px,2.2vw,12px);border-radius:50%;
+    background:#15110E;
+    box-shadow:0 1px 0 rgba(255,255,255,.5), inset 0 2px 3px rgba(0,0,0,.9);
   }
 
-  .sill{
-    position:absolute;left:-6%;right:-6%;bottom:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(240,221,194,.42) 18%,rgba(240,221,194,.42) 82%,transparent);
+  /* ---------- header ---------- */
+  .head{margin-top:clamp(10px,2.4vw,18px)}
+  .sm{
+    font-family:"Cairo",sans-serif;
+    font-size:clamp(9px,2.2vw,11px);
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+  }
+  .sm.ar{font-family:"Cairo",sans-serif;letter-spacing:0;font-weight:600}
+  .cal-top{display:flex;justify-content:space-between;align-items:baseline}
+  .cal-top .sm:first-child{color:var(--brick);font-weight:700}
+
+  .date-row{display:flex;align-items:flex-end;gap:clamp(10px,2.4vw,18px);margin:clamp(2px,1vw,8px) 0 clamp(6px,1.6vw,12px)}
+  .bigdate{
+    font-family:"Bodoni Moda",serif;font-weight:900;
+    font-size:clamp(64px,16vw,124px);
+    line-height:1;
+    color:var(--brick);
+    letter-spacing:-.03em;
+    font-feature-settings:"lnum" 1;
+  }
+  .date-meta{display:flex;flex-direction:column;gap:4px;padding-bottom:clamp(8px,2vw,16px)}
+
+  .rule{height:1px;background:linear-gradient(90deg, rgba(23,19,16,.32), rgba(23,19,16,.10) 70%, transparent);margin:clamp(10px,2.4vw,18px) 0}
+
+  /* ---------- the tear-off pads ---------- */
+  .pads{
+    position:relative;
+    display:grid;
+    align-items:center;
+    grid-template-columns:repeat(2,1fr);
+    border-top:2px solid var(--brick);
+    padding-top:clamp(12px,3vw,22px);
+    flex:1;align-content:center;
+    gap:clamp(10px,3vw,20px) 0;
+  }
+  .pads::before{
+    content:"";position:absolute;top:-2px;left:0;right:0;height:5px;
+    background:repeating-linear-gradient(90deg, var(--brick) 0 6px, var(--brick-d) 6px 9px);
+    opacity:.85;
+  }
+  .pad{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(3px,1vw,7px);padding:0 clamp(2px,1vw,10px)}
+  .pad + .pad{border-left:1px solid rgba(23,19,16,.10)}
+  .pad:nth-child(odd){border-left:0}
+
+  .face{
+    position:relative;
+    width:100%;
+    display:flex;align-items:center;justify-content:center;
+    perspective:620px;
+  }
+  .num{
+    font-family:"Bodoni Moda",serif;font-weight:700;
+    font-size:clamp(48px,12.5vw,78px);
+    line-height:.92;
+    color:var(--ink);
+    font-feature-settings:"lnum" 1;
+    letter-spacing:-.02em;
+    display:block;
+    text-align:center;
+    padding:2px 6px 4px;
+    border-radius:1px;
+  }
+  /* a slip being torn off */
+  .num.leaving{
+    position:absolute;left:8%;right:8%;top:0;bottom:0;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg, #F2E9D5 0%, #EBE1CB 55%, #E3D5BB 100%);
+    filter:drop-shadow(0 7px 6px rgba(0,0,0,.26));
+    transform-origin:50% 100%;
+    clip-path:var(--jag);
+    will-change:transform,opacity;
+    border-bottom:1px solid rgba(120,96,64,.22);
+    animation:tear .7s cubic-bezier(.3,.02,.35,1) forwards;
     pointer-events:none;
   }
-  .edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .edge path{fill:none;stroke:rgba(240,221,194,.5);stroke-width:1;vector-effect:non-scaling-stroke}
+  .num.leaving.big{animation-duration:1.15s;z-index:5}
+  .num.leaving.big{animation-name:tearBig}
+  @keyframes tearBig{
+    0%{transform:rotateX(0) rotate(0) translate(0,0) scale(1);opacity:1}
+    18%{transform:rotateX(11deg) rotate(-2.5deg) translate(-2%,-13%) scale(1.06);opacity:1}
+    66%{transform:rotateX(34deg) rotate(-9deg) translate(-8%,-48%) scale(1.02);opacity:1}
+    100%{transform:rotateX(60deg) rotate(-16deg) translate(-14%,-80%) scale(.9);opacity:0}
+  }
+  .pads.jolt{animation:jolt .55s ease-out}
+  @keyframes jolt{30%{transform:translateY(3px)}}
+  @keyframes tear{
+    0%{transform:rotateX(0) rotate(0) translate(0,0);opacity:1}
+    22%{transform:rotateX(9deg) rotate(-1.8deg) translate(-1%,-10%);opacity:1}
+    68%{transform:rotateX(30deg) rotate(-7deg) translate(-5%,-38%);opacity:1}
+    100%{transform:rotateX(56deg) rotate(-12deg) translate(-9%,-62%) scale(.93);opacity:0}
+  }
+  /* shadow the lifted slip throws on the pad beneath */
+  .pad.shade .face::after{
+    content:"";position:absolute;inset:-6% -4% -2%;pointer-events:none;
+    background:linear-gradient(180deg, rgba(60,40,20,.26), transparent 68%);
+    animation:shade .66s ease-out forwards;
+  }
+  @keyframes shade{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
 
-  .count{
-    position:absolute;left:8%;right:8%;top:27%;bottom:7%;
-    display:grid;grid-template-columns:1fr 1fr;
-    gap:clamp(2px,1.4vh,16px) clamp(4px,2vw,20px);
-    align-items:center;
-  }
-  .count::before,.count::after{content:"";position:absolute;background:rgba(42,10,27,.15);pointer-events:none}
-  .count::before{left:50%;top:5%;bottom:5%;width:1px}
-  .count::after{top:50%;left:3%;right:3%;height:1px}
-  .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(0px,.5vh,7px)}
-  .num{
-    font-family:"Instrument Serif","Times New Roman",serif;
-    font-size:clamp(42px,15vw,110px);
-    line-height:.88;
-    font-variant-numeric:tabular-nums;
-    color:var(--plum);
-    opacity:.95;
-    letter-spacing:-.01em;
-  }
-  .num.flip{animation:flip .42s cubic-bezier(.2,.8,.2,1)}
-  @keyframes flip{
-    0%{transform:translateY(-9%);opacity:.55}
-    100%{transform:translateY(0);opacity:.95}
-  }
-  .lbl{
-    font-size:clamp(11px,2.8vw,16px);
-    color:rgba(42,10,27,.66);
+  .lbl{font-size:clamp(10px,2.6vw,13px);color:var(--ink-soft);font-weight:600;letter-spacing:0}
+  .stacklines{
+    width:62%;height:5px;margin-top:1px;
+    background:repeating-linear-gradient(180deg, rgba(23,19,16,.16) 0 1px, transparent 1px 2.5px);
+    opacity:.55;
   }
 
-  /* ---------- below ---------- */
-  .bottom{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px);width:100%}
-  .bar{width:min(84vw,430px);height:1.5px;background:rgba(240,221,194,.16);position:relative;overflow:hidden}
-  .bar i{
-    position:absolute;inset:0 auto 0 0;width:0%;
-    background:linear-gradient(90deg,rgba(240,221,194,.35),var(--amber));
-    box-shadow:0 0 12px rgba(246,180,74,.55);
-    transition:width 1s linear;
-  }
-  .barlbl{
-    display:flex;justify-content:space-between;width:min(84vw,430px);
-    font-size:clamp(10px,2.5vw,12px);color:rgba(240,221,194,.45);
-  }
-  .tagline{
-    text-align:center;font-size:clamp(15px,4vw,21px);
-    color:rgba(240,221,194,.9);line-height:1.5;
-  }
-  .tagline em{font-style:normal;color:var(--amber)}
+  /* ---------- footer ---------- */
+  .foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:clamp(10px,2.6vw,18px);gap:10px}
+  .foot .sm{font-size:clamp(8px,2vw,10px)}
+  .foot .sm.ar{color:var(--ink);font-weight:600;letter-spacing:0;font-size:clamp(10px,2.6vw,13px)}
 
-  /* ---------- midnight ---------- */
-  .flood{
-    position:absolute;inset:0;z-index:4;
-    background:radial-gradient(92% 72% at 50% 28%, #FFFAF0 0%, #FFEECB 28%, #F9D294 60%, #E89B47 100%);
-    opacity:0;pointer-events:none;
-    transition:opacity 2.4s ease 1.2s;
-  }
-  body.open .flood{opacity:1}
-  .finale{
-    position:absolute;inset:0;z-index:5;
+  /* ---------- last minute ---------- */
+  body.last .num{color:var(--brick-d)}
+  body.last .pads::before{animation:glue 1s steps(2) infinite}
+  @keyframes glue{50%{opacity:.45}}
+  body.last .page{box-shadow:
+      0 1px 0 rgba(255,255,255,.55) inset,
+      0 26px 50px -18px rgba(0,0,0,.75),
+      0 0 0 1px rgba(166,57,42,.20);}
+
+  /* ---------- the fresh page underneath ---------- */
+  .fresh{
+    transform:rotate(-.35deg);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(8px,2vh,20px);text-align:center;padding:24px;
-    opacity:0;visibility:hidden;
-    transition:opacity 1.2s ease 2s, visibility 0s linear 3.2s;
+    text-align:center;
+    gap:clamp(6px,1.6vw,14px);
+    background:linear-gradient(178deg, #FCF6E7 0%, #F4E9D4 46%, #EADDC2 100%);
   }
-  body.open .finale{opacity:1;visibility:visible;transition:opacity 1.4s ease 2.1s, visibility 0s}
-  body.open .windowwrap{opacity:0;transform:scale(.94)}
-  body.open .kicker,body.open .bottom{opacity:0;transition:opacity .9s ease}
-  .kicker,.bottom{transition:opacity 1s ease}
-  .yr{
-    font-family:"Amiri",serif;font-weight:700;
-    font-size:clamp(88px,30vw,250px);line-height:1;color:#2A0A1B;
-    transform:translateY(16px);opacity:0;
-    transition:transform 1.7s cubic-bezier(.2,.9,.2,1) 2.2s, opacity 1.2s ease 2.2s;
+  .fresh .yr{
+    font-family:"Bodoni Moda",serif;font-weight:900;
+    font-size:clamp(74px,22vw,150px);
+    line-height:.9;color:var(--brick);
+    letter-spacing:-.035em;
+    font-feature-settings:"lnum" 1;
   }
-  body.open .yr{transform:translateY(0);opacity:1}
-  .wish{font-size:clamp(18px,5.2vw,32px);color:rgba(42,10,27,.9);opacity:0;transition:opacity 1.2s ease 2.6s}
-  body.open .wish{opacity:1}
-  .sub{font-size:clamp(11px,2.8vw,14px);color:rgba(42,10,27,.55);opacity:0;transition:opacity 1.2s ease 2.9s}
-  body.open .sub{opacity:1}
+  .fresh .wish{
+    font-family:"Cairo",sans-serif;font-weight:700;
+    font-size:clamp(16px,4.4vw,26px);
+    color:var(--ink);
+  }
+  .fresh .date-s{color:var(--ink-soft)}
+  .fresh .rule{width:min(70%,220px);margin:clamp(6px,1.6vw,12px) 0}
 
-  @media (min-width:720px){
-    .windowwrap{--h:min(78vh, 92vw);width:calc(var(--h) * .714);max-width:560px}
-    .num{font-size:clamp(56px,9vw,112px)}
+  /* ---------- the burn ---------- */
+  .page.front{will-change:clip-path}
+  body.midnight .page.front{transform:rotate(-1.1deg) translateY(-1.2%) scale(1.004);
+    box-shadow:0 40px 70px -24px rgba(0,0,0,.85)}
+  .char{
+    position:absolute;top:-6%;bottom:-6%;width:54px;
+    transform:rotate(var(--tilt,0deg));transform-origin:50% 50%;
+    left:calc(var(--edge) - 54px);
+    pointer-events:none;z-index:3;
+    background:linear-gradient(90deg,
+      rgba(40,22,14,0) 0%,
+      rgba(46,24,15,.30) 26%,
+      rgba(52,26,16,.62) 58%,
+      rgba(38,20,13,.86) 82%,
+      rgba(22,13,10,.96) 100%);
+    filter:blur(.7px);
+    opacity:0;transition:opacity .35s ease;
   }
-  @media (max-height:600px){
-    .content{padding:12px;gap:6px}
-    .windowwrap{--h:min(68vh, 74vw);max-width:none}
-    .tagline{display:none}
-    .num{font-size:clamp(34px,11vh,72px)}
+  body.midnight .char{opacity:1}
+  .hot{
+    position:absolute;top:-6%;bottom:-6%;width:13px;
+    transform:rotate(var(--tilt,0deg));transform-origin:50% 50%;
+    left:calc(var(--edge) - 13px);
+    pointer-events:none;z-index:4;
+    background:linear-gradient(90deg,
+      rgba(255,110,30,0) 0%,
+      #E85C22 34%,
+      #FFA23F 68%,
+      #FFE0B0 90%,
+      #FFFCF2 100%);
+    filter:blur(.5px);
+    opacity:0;transition:opacity .3s ease;
+    animation:flicker .16s steps(2) infinite;
   }
-  body.instant .flood,body.instant .finale,body.instant .yr,
-  body.instant .wish,body.instant .sub,body.instant .windowwrap,
-  body.instant .kicker,body.instant .bottom{transition:none!important}
+  body.midnight .hot{opacity:.95}
+  @keyframes flicker{50%{opacity:.72}}
+  @keyframes emberflicker{50%{opacity:.62}}
+  .ember{
+    position:absolute;top:-6%;bottom:-6%;width:76px;margin-left:-38px;
+    transform:rotate(var(--tilt,0deg));transform-origin:50% 50%;
+    left:var(--edge);
+    pointer-events:none;z-index:4;
+    background:linear-gradient(90deg,
+      rgba(255,140,60,0) 0%,
+      rgba(255,150,70,.07) 30%,
+      rgba(255,178,98,.16) 48%,
+      rgba(255,216,156,.22) 56%,
+      rgba(255,238,206,.09) 68%,
+      rgba(255,240,214,0) 86%);
+    filter:blur(11px);
+    animation:emberflicker .22s steps(2) infinite;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  body.midnight .ember{opacity:1}
+
+  @media (min-width:640px){
+    .stack{width:min(86vw, 600px)}
+    .page{min-height:min(84vh, 820px)}
+    .bigdate{font-size:132px}
+    .num{font-size:92px}
+    .pads{padding-top:28px;gap:34px 0}
+    .pads{grid-template-columns:repeat(4,1fr);gap:0}
+    .pad + .pad{border-left:1px solid rgba(23,19,16,.10)}
+    .pad:nth-child(odd){border-left:1px solid rgba(23,19,16,.10)}
+    .pad:first-child{border-left:0}
+    .num{font-size:clamp(58px,7vw,96px)}
+  }
+  @media (max-height:620px){
+    .bigdate{font-size:clamp(40px,10vw,72px)}
+    .num{font-size:clamp(30px,7vw,52px)}
+    .rule{margin:8px 0}
+    .head{margin-top:6px}
+  }
   @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
+    .num.leaving{animation-duration:.01s}
   }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="archClip" clipPathUnits="objectBoundingBox">
-      <path d="M0,1 L0,0.46 C0,0.22 0.12,0.12 0.26,0.09 C0.40,0.06 0.46,0.03 0.50,0 C0.54,0.03 0.60,0.06 0.74,0.09 C0.88,0.12 1,0.22 1,0.46 L1,1 Z"/>
-    </clipPath>
-    <pattern id="mash" width="128" height="128" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="currentColor" stroke-width="1.4">
-        <rect x="44" y="44" width="40" height="40"/>
-        <rect x="44" y="44" width="40" height="40" transform="rotate(45 64 64)"/>
-        <rect x="-20" y="-20" width="40" height="40"/>
-        <rect x="-20" y="-20" width="40" height="40" transform="rotate(45 0 0)"/>
-      </g>
-    </pattern>
-  </defs>
-</svg>
+<div class="desk">
+  <div class="stack" id="stack">
 
-<div class="stage">
-  <div class="wall" id="wall"></div>
-  <div class="rays" aria-hidden="true"></div>
-  <div class="glow" id="glow"></div>
+    <!-- the page underneath: 2027 -->
+    <article class="page fresh" id="fresh" aria-hidden="true">
+      <div class="holes" aria-hidden="true"><i></i><i></i></div>
+      <span class="sm date-s">JANUARY 1 · ٢٠٢٧</span>
+      <div class="yr">2027</div>
+      <div class="rule"></div>
+      <div class="wish">كل سنة وأنتم طيبين</div>
+    </article>
 
-  <main class="content">
-    <div class="kicker"><i></i><span>آخر ليلة في ٢٠٢٦</span><i></i></div>
+    <!-- the page on top: 31 December 2026 -->
+    <article class="page front" id="page">
+      <div class="holes" aria-hidden="true"><i></i><i></i></div>
 
-    <div class="windowwrap">
-      <div class="window" id="window">
-        <div class="shadow" aria-hidden="true"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#mash)"/></svg></div>
-        <div class="motes" id="motes" aria-hidden="true"></div>
-      </div>
-      <div class="sill" aria-hidden="true"></div>
-      <svg class="edge" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,140 L0,64.4 C0,30.8 12,16.8 26,12.6 C40,8.4 46,4.2 50,0 C54,4.2 60,8.4 74,12.6 C88,16.8 100,30.8 100,64.4 L100,140 Z"/>
-      </svg>
-      <div class="count" id="count" role="timer" aria-live="off">
-        <div class="cell"><span class="num" data-u="d">0</span><span class="lbl">يوم</span></div>
-        <div class="cell"><span class="num" data-u="h">00</span><span class="lbl">ساعة</span></div>
-        <div class="cell"><span class="num" data-u="m">00</span><span class="lbl">دقيقة</span></div>
-        <div class="cell"><span class="num" data-u="s">00</span><span class="lbl">ثانية</span></div>
-      </div>
-    </div>
+      <header class="head">
+        <div class="cal-top">
+          <span class="sm">December</span>
+          <span class="sm ar">٢٠٢٦</span>
+        </div>
+        <div class="date-row">
+          <span class="bigdate">31</span>
+          <div class="date-meta">
+            <span class="sm">Thursday</span>
+            <span class="sm ar">الخميس</span>
+          </div>
+        </div>
+      </header>
 
-    <div class="bottom">
-      <div class="bar"><i id="bar"></i></div>
-      <div class="barlbl"><span>آخر ٢٤ ساعة</span><span>٢٠٢٧</span></div>
-      <p class="tagline">الشبّاك بيفتح على <em>٢٠٢٧</em></p>
-    </div>
-  </main>
+      <div class="rule"></div>
 
-  <div class="flood" id="flood" aria-hidden="true"></div>
-  <div class="finale" id="finale" aria-hidden="true">
-    <div class="yr">٢٠٢٧</div>
-    <div class="wish">كل سنة وأنتم طيبين</div>
-    <div class="sub">الشبّاك اتفتح</div>
+      <section class="pads" id="pads" role="timer" aria-live="off">
+        <div class="pad" data-u="d">
+          <div class="face"><span class="num">0</span></div>
+          <div class="stacklines"></div>
+          <span class="lbl">يوم</span>
+        </div>
+        <div class="pad" data-u="h">
+          <div class="face"><span class="num">00</span></div>
+          <div class="stacklines"></div>
+          <span class="lbl">ساعة</span>
+        </div>
+        <div class="pad" data-u="m">
+          <div class="face"><span class="num">00</span></div>
+          <div class="stacklines"></div>
+          <span class="lbl">دقيقة</span>
+        </div>
+        <div class="pad" data-u="s">
+          <div class="face"><span class="num">00</span></div>
+          <div class="stacklines"></div>
+          <span class="lbl">ثانية</span>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <footer class="foot">
+        <span class="sm ar">آخر ورقة في التقويم</span>
+        <span class="sm">Countdown to 2027</span>
+      </footer>
+
+      <div class="char" id="char" aria-hidden="true"></div>
+      <div class="hot" id="hot" aria-hidden="true"></div>
+    </article>
+
+    <div class="ember" id="ember" aria-hidden="true"></div>
   </div>
-
-  <div class="grain" aria-hidden="true"></div>
 </div>
 
 <script>
 (function(){
   var target = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
-  var root = document.documentElement;
-  var bar = document.getElementById('bar');
-  var els = {
-    d: document.querySelector('[data-u="d"]'),
-    h: document.querySelector('[data-u="h"]'),
-    m: document.querySelector('[data-u="m"]'),
-    s: document.querySelector('[data-u="s"]')
-  };
-  var opened = false;
-  var firstRun = true;
+  var page = document.getElementById('page');
+  var stack = document.getElementById('stack');
+  var ember = document.getElementById('ember');
+  var pads = document.querySelectorAll('.pad');
+  var faces = {};
+  pads.forEach(function(p){
+    faces[p.getAttribute('data-u')] = {
+      face: p.querySelector('.face'),
+      live: p.querySelector('.num'),
+      pad: p
+    };
+  });
 
-  function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function put(el, v){
-    if (el.textContent === v) return;
-    el.textContent = v;
-    el.classList.remove('flip');
-    void el.offsetWidth;
-    el.classList.add('flip');
-  }
-  function open(instant){
-    if (opened) return;
-    opened = true;
-    if (instant) document.body.classList.add('instant');
-    document.body.classList.add('open');
-  }
+  var seen = {d: null, h: null, m: null, s: null};
+  var burning = false;
 
-  // dust in the light
-  var motes = document.getElementById('motes');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce){
-    for (var i = 0; i < 22; i++){
-      var m = document.createElement('span');
-      m.className = 'mote';
-      var size = (1 + Math.random() * 2.2).toFixed(1);
-      m.style.width = size + 'px';
-      m.style.height = size + 'px';
-      m.style.left = (6 + Math.random() * 88) + '%';
-      m.style.top = (34 + Math.random() * 66) + '%';
-      m.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + 's';
-      m.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
-      motes.appendChild(m);
+  function fmt(k, v){ return k === 'd' ? String(v) : (v < 10 ? '0' + v : '' + v); }
+
+  function tear(k, oldText){
+    var f = faces[k];
+    var slip = document.createElement('span');
+    slip.className = 'num leaving' + (k === 'm' ? ' big' : '');
+    slip.textContent = oldText;
+    if (k === 'm'){
+      var padsEl = document.getElementById('pads');
+      padsEl.classList.remove('jolt');
+      void padsEl.offsetWidth;
+      padsEl.classList.add('jolt');
     }
+    if (k === 's' && document.body.classList.contains('last')){
+      slip.style.color = '#7C281C';
+      slip.style.animationDuration = '.5s';
+    }
+    f.face.appendChild(slip);
+    slip.addEventListener('animationend', function(){ slip.remove(); });
+
+    f.pad.classList.remove('shade');
+    void f.pad.offsetWidth;
+    f.pad.classList.add('shade');
+    setTimeout(function(){ f.pad.classList.remove('shade'); }, 700);
   }
 
-  function frame(){
+  function setUnit(k, v){
+    var f = faces[k];
+    var txt = fmt(k, v);
+    if (f.live.textContent === txt) return;
+    if (seen[k] !== null) tear(k, f.live.textContent);
+    f.live.textContent = txt;
+  }
+
+  function tick(){
     var diff = target - Date.now();
-    if (diff <= 0){ open(firstRun); firstRun = false; return; }
-    firstRun = false;
-    put(els.d, String(Math.floor(diff / 86400000)));
-    put(els.h, pad(Math.floor(diff / 3600000) % 24));
-    put(els.m, pad(Math.floor(diff / 60000) % 60));
-    put(els.s, pad(Math.floor(diff / 1000) % 60));
-    var p = 1 - Math.min(1, diff / 86400000);
-    bar.style.width = (p * 100).toFixed(2) + '%';
-    var warm = Math.round(p * p * 62);
-    root.style.setProperty('--glowA', 'rgba(' + (140 + warm) + ',' + (28 + Math.round(warm * .5)) + ',' + (54 - Math.round(warm * .3)) + ',.55)');
-    root.style.setProperty('--glowB', 'rgba(246,180,74,' + (0.07 + p * 0.17).toFixed(3) + ')');
+    if (diff <= 0){ startBurn(); return; }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff / 3600000) % 24;
+    var m = Math.floor(diff / 60000) % 60;
+    var s = Math.floor(diff / 1000) % 60;
+
+    if (diff <= 60000) document.body.classList.add('last');
+
+    setUnit('d', d); seen.d = d;
+    setUnit('h', h); seen.h = h;
+    setUnit('m', m); seen.m = m;
+    setUnit('s', s); seen.s = s;
+
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 8);
   }
 
-  frame();
-  setInterval(frame, 250);
+  // burn the last page away, from the right edge leftwards
+  var jitter = [];
+  for (var i = 0; i <= 56; i++) jitter.push((Math.random() * 2 - 1) * 1.05);
 
-  if (!reduce && window.matchMedia('(pointer:fine)').matches){
-    window.addEventListener('pointermove', function(e){
-      var x = (e.clientX / window.innerWidth - .5) * 6;
-      var y = (e.clientY / window.innerHeight - .5) * 5;
-      root.style.setProperty('--lx', (50 + x).toFixed(2) + '%');
-      root.style.setProperty('--ly', (50 + y).toFixed(2) + '%');
-    }, {passive:true});
+  function edgeMid(p){ return 108 - p * 124; }   // 108% -> -16%
+
+  function clipAt(p){
+    var base = edgeMid(p) - 11;          // bands sit at mid-height, line slopes 22% across
+    var pts = ['0% 0%'];
+    for (var i = 0; i <= 56; i++){
+      var y = i / 56 * 100;
+      var x = base + y * 0.22 + jitter[i];
+      pts.push(x.toFixed(2) + '% ' + y.toFixed(2) + '%');
+    }
+    pts.push('0% 100%');
+    return 'polygon(' + pts.join(',') + ')';
   }
+
+  function startBurn(){
+    if (burning) return;
+    burning = true;
+    document.body.classList.add('midnight');
+    var t0 = performance.now(), dur = 3000;
+    function step(t){
+      var p = Math.min(1, (t - t0) / dur);
+      var e = p * p * (3 - 2 * p);
+      page.style.clipPath = clipAt(e);
+      stack.style.setProperty('--edge', edgeMid(e).toFixed(2) + '%');
+      if (p < 1){
+        requestAnimationFrame(step);
+      } else {
+        page.style.visibility = 'hidden';
+        ember.style.opacity = '0';
+        document.body.classList.remove('midnight');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // already past midnight when the page opens
+  if (target - Date.now() <= 0){
+    page.style.visibility = 'hidden';
+    document.body.classList.add('midnight');
+    ember.style.opacity = '0';
+    burning = true;
+    return;
+  }
+
+  tick();
 })();
 </script>
 </body>
