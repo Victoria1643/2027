@@ -3,351 +3,615 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2027</title>
-<meta name="theme-color" content="#050A24">
+<meta name="theme-color" content="#3A0A1E">
+<title>2027 — كل سنة وأنتم طيبين</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  html,body{height:100%}
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  :root{
+    --cream:#F7EDDB;
+    --cream2:#EBDCBF;
+    --cream3:#D9C6A4;
+    --ink:#4A1020;
+    --ink2:#6B2033;
+    --gold:#E9CB84;
+    --gold2:#B8912F;
+    --gold3:#FFF4CE;
+  }
   body{
-    margin:0;overflow:hidden;background:#050A24;
-    font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-    -webkit-font-smoothing:antialiased;
-    color:#F3E8DA;
-  }
-
-  /* ---------- the sky: one slow mesh gradient ---------- */
-  .sky{position:fixed;inset:0;overflow:hidden;z-index:0;background:
-    radial-gradient(120% 115% at 50% 8%, #0E1540 0%, #070C2B 46%, #03061A 100%)}
-  .sky::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(78% 68% at 50% 46%, rgba(3,5,20,0) 42%, rgba(3,5,20,.42) 78%, rgba(2,4,14,.72) 100%)}
-  .blob{position:absolute;border-radius:50%;will-change:transform;mix-blend-mode:screen;pointer-events:none}
-  .b1{width:105vmax;height:105vmax;left:-32vmax;top:-38vmax;filter:blur(70px);
-    background:radial-gradient(circle at 50% 50%, rgba(34,54,156,.52) 0%, rgba(18,30,100,.30) 44%, rgba(6,10,40,0) 72%);
-    animation:float1 78s ease-in-out infinite alternate}
-  .b2{width:92vmax;height:92vmax;right:-30vmax;top:-16vmax;filter:blur(80px);
-    background:radial-gradient(circle at 50% 50%, rgba(82,48,148,.52) 0%, rgba(54,32,104,.28) 46%, rgba(14,8,40,0) 74%);
-    animation:float2 96s ease-in-out infinite alternate}
-  .b3{width:104vmax;height:104vmax;right:-26vmax;bottom:-48vmax;left:auto;filter:blur(88px);
-    background:radial-gradient(circle at 50% 50%, rgba(142,44,82,.55) 0%, rgba(96,30,66,.30) 48%, rgba(24,6,22,0) 76%);
-    animation:float3 88s ease-in-out infinite alternate}
-  .b4{width:46vmax;height:46vmax;right:-2%;top:-8%;filter:blur(110px);opacity:.32;
-    background:radial-gradient(circle at 50% 50%, rgba(240,206,164,.42) 0%, rgba(206,150,150,.16) 46%, rgba(120,70,90,0) 74%);
-    animation:float4 112s ease-in-out infinite alternate}
-  .b5{width:86vmax;height:86vmax;right:-24vmax;bottom:-34vmax;filter:blur(88px);
-    background:radial-gradient(circle at 50% 50%, rgba(46,34,116,.48) 0%, rgba(28,20,76,.26) 50%, rgba(6,5,26,0) 76%);
-    animation:float5 104s ease-in-out infinite alternate}
-
-  @keyframes float1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(9vmax,7vmax,0) scale(1.14)}}
-  @keyframes float2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-11vmax,9vmax,0) scale(.94)}}
-  @keyframes float3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vmax,-9vmax,0) scale(1.12)}}
-  @keyframes float4{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(-7vmax,-6vmax,0) scale(1.1)}}
-  @keyframes float5{from{transform:translate3d(0,0,0) scale(1.04)}to{transform:translate3d(-9vmax,-7vmax,0) scale(.96)}}
-
-  /* grain keeps the gradient from banding */
-  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.55'/></svg>")}
-
-  /* the warm flood that arrives at midnight */
-  .warm{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 7s ease;
-    mix-blend-mode:overlay;
-    background:
-      radial-gradient(56% 48% at 50% 48%, rgba(255,178,116,.85), rgba(255,150,100,0) 74%),
-      radial-gradient(78% 68% at 10% 90%, rgba(236,72,112,.70), rgba(236,72,112,0) 78%),
-      radial-gradient(68% 62% at 92% 8%, rgba(255,206,138,.72), rgba(255,206,138,0) 76%)}
-  body.dawn .warm{opacity:1}
-
-  /* ---------- drifting light ---------- */
-  .motes{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-  .motes i{position:absolute;border-radius:50%;display:block;
-    background:radial-gradient(circle at 50% 50%, rgba(255,246,232,.95) 0%, rgba(255,226,196,.45) 38%, rgba(255,214,180,0) 72%);
-    animation:rise linear infinite;will-change:transform,opacity}
-  @keyframes rise{
-    0%{transform:translate3d(0,12vh,0) scale(.9);opacity:0}
-    14%{opacity:var(--op)}
-    86%{opacity:var(--op)}
-    100%{transform:translate3d(var(--dx),-16vh,0) scale(1.05);opacity:0}}
-
-  /* ---------- the stage ---------- */
-  .stage{position:relative;z-index:3;height:100%;height:100dvh;display:grid;place-items:center;
-    padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
-
-  .panel{
-    position:relative;isolation:isolate;
-    width:min(94vw,1080px);
-    padding:clamp(30px,5vw,68px) clamp(22px,4.2vw,72px);
-    border-radius:clamp(20px,2.4vw,34px);
-    background:linear-gradient(168deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.045) 38%, rgba(255,255,255,.018) 100%);
-    border:1px solid rgba(255,255,255,.15);
-    box-shadow:
-      0 80px 150px -60px rgba(2,4,20,.95),
-      0 30px 70px -34px rgba(2,4,20,.85),
-      inset 0 1px 0 rgba(255,255,255,.30),
-      inset 0 -1px 0 rgba(255,255,255,.05),
-      inset 0 0 90px rgba(255,226,198,.05);
-    -webkit-backdrop-filter:blur(26px) saturate(132%);
-    backdrop-filter:blur(26px) saturate(132%);
+    background:#2A0713;
+    color:#F7EDDB;
+    font-family:"Cormorant Garamond",Georgia,serif;
     overflow:hidden;
-    transition:box-shadow 6s ease, background 6s ease, border-color 6s ease;
-  }
-  /* warm light pooled behind the digits */
-  .panel::before{
-    content:"";position:absolute;z-index:-1;left:50%;top:50%;width:132%;height:150%;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(46% 42% at 50% 52%, rgba(255,206,168,.30) 0%, rgba(232,150,160,.14) 44%, rgba(140,90,150,0) 74%);
-    filter:blur(6px);pointer-events:none;
-    transition:opacity 6s ease;opacity:.70;
-  }
-  /* a slow shimmer crossing the glass */
-  .shine{position:absolute;inset:-50% -70%;z-index:-1;pointer-events:none;
-    background:linear-gradient(104deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.10) 49%, rgba(255,255,255,.03) 56%, rgba(255,255,255,0) 64%);
-    transform:translateX(-72%);
-    animation:shine 19s cubic-bezier(.5,0,.5,1) infinite}
-  @keyframes shine{
-    0%{transform:translateX(-78%)}
-    26%{transform:translateX(74%)}
-    100%{transform:translateX(74%)}}
-
-  /* ---------- the countdown ---------- */
-  .count{
-    position:relative;z-index:2;
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:clamp(12px,2.6vw,44px);
-    align-items:end;
-    transition:opacity 2.2s ease, transform 2.6s ease;
-  }
-  .unit{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vw,18px);min-width:0}
-
-  .val{
-    font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;
-    font-size:clamp(54px,10.6vw,166px);
-    line-height:.86;
-    letter-spacing:.01em;
-    font-variant-numeric:lining-nums;
-    background-image:linear-gradient(101deg,#FFF6E4 0%,#F3D3A9 24%,#E49FAA 56%,#C79ACD 82%,#F7E7CF 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    text-shadow:0 0 34px rgba(255,226,196,.26), 0 0 110px rgba(212,158,204,.16);
-    filter:drop-shadow(0 12px 28px rgba(3,3,18,.55));
-    animation:tickIn .9s cubic-bezier(.22,.68,.24,1) both;
-  }
-  @keyframes tickIn{
-    0%{opacity:.30;transform:translateY(9px)}
-    55%{opacity:1}
-    100%{opacity:1;transform:translateY(0)}}
-
-  .lab{
-    font-size:clamp(10px,1.05vw,13px);
-    letter-spacing:.30em;text-transform:uppercase;
-    color:rgba(250,240,228,.66);
-    padding-left:.42em;
-    white-space:nowrap;
+    -webkit-font-smoothing:antialiased;
   }
 
-  /* ---------- the 2027 moment ---------- */
-  .finale{
-    position:absolute;inset:0;z-index:3;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(4px,1.2vw,14px);
-    opacity:0;pointer-events:none;
-    transition:opacity 3s ease 1.2s;
-  }
-  body.dawn .count{opacity:0;transform:scale(.985)}
-  body.dawn .finale{opacity:1}
-  body.dawn .panel{
-    border-color:rgba(255,226,198,.30);
-    background:linear-gradient(168deg, rgba(255,228,198,.16) 0%, rgba(104,40,62,.36) 46%, rgba(28,10,26,.48) 100%);
+  /* ---------------- background ---------------- */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+    background:
+      radial-gradient(120% 100% at 50% 0%, #5A1130 0%, #400E24 42%, #2A0713 100%),
+      #2A0713;}
+  .bg i{position:absolute;display:block;border-radius:50%;filter:blur(70px);opacity:.55;
+    mix-blend-mode:screen;will-change:transform}
+  .bg .b1{width:76vmax;height:76vmax;left:-24vmax;top:-18vmax;
+    background:radial-gradient(circle at 50% 50%, #7B1B44 0%, rgba(123,27,68,0) 68%);
+    animation:drift1 84s ease-in-out infinite alternate}
+  .bg .b2{width:66vmax;height:66vmax;right:-22vmax;top:6vmax;
+    background:radial-gradient(circle at 50% 50%, #9C2A55 0%, rgba(156,42,85,0) 70%);
+    animation:drift2 96s ease-in-out infinite alternate}
+  .bg .b3{width:62vmax;height:62vmax;left:12vmax;bottom:-30vmax;
+    background:radial-gradient(circle at 50% 50%, #4E0F2A 0%, rgba(78,15,42,0) 70%);
+    animation:drift3 108s ease-in-out infinite alternate}
+  .bg .b4{width:44vmax;height:44vmax;left:50%;top:34%;margin-left:-22vmax;
+    background:radial-gradient(circle at 50% 50%, rgba(232,180,120,.30) 0%, rgba(232,180,120,0) 70%);
+    animation:drift2 78s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+  @keyframes drift2{to{transform:translate3d(-7vmax,5vmax,0) scale(1.08)}}
+  @keyframes drift3{to{transform:translate3d(4vmax,-6vmax,0) scale(1.1)}}
+  /* warm flood at midnight */
+  .warm{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
+    transition:opacity 7s ease;mix-blend-mode:overlay;
+    background:
+      radial-gradient(56% 50% at 50% 46%, rgba(255,190,120,.70), rgba(255,150,90,0) 74%),
+      radial-gradient(74% 66% at 12% 86%, rgba(240,96,120,.52), rgba(240,96,120,0) 78%),
+      radial-gradient(66% 58% at 90% 8%, rgba(255,214,150,.55), rgba(255,214,150,0) 76%)}
+  body.dawn .warm{opacity:1}
+  .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+
+  /* ---------------- stage ---------------- */
+  .stage{position:relative;z-index:4;height:100%;height:100dvh;display:flex;
+    align-items:center;justify-content:center;
+    padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+  .scene{position:relative;width:min(90vw,600px);outline:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .scene:focus-visible{outline:2px solid rgba(233,203,132,.75);outline-offset:18px;border-radius:6px}
+
+  .envelope{position:relative;width:100%;aspect-ratio:1.5/1;
+    transition:transform 2.2s cubic-bezier(.22,.72,.2,1);
+    filter:drop-shadow(0 46px 60px rgba(10,2,8,.55))}
+  body.open .envelope{transform:translateY(min(13vh,104px))}
+
+  /* paper */
+  .paper{background:
+      radial-gradient(120% 90% at 30% 10%, #FFF8EA 0%, var(--cream) 42%, var(--cream2) 78%, var(--cream3) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(150,120,80,.28);}
+
+  .back{position:absolute;inset:0;z-index:0;border-radius:12px;overflow:hidden;
     box-shadow:
-      0 80px 150px -60px rgba(2,4,20,.9),
-      0 30px 80px -30px rgba(120,40,60,.55),
-      0 0 140px rgba(255,186,146,.22),
-      inset 0 1px 0 rgba(255,255,255,.38),
-      inset 0 0 120px rgba(255,214,182,.12);
-  }
-  body.dawn .panel::before{opacity:1;
-    background:radial-gradient(38% 40% at 50% 52%, rgba(255,214,164,.52) 0%, rgba(240,146,150,.20) 48%, rgba(150,90,150,0) 78%)}
+      0 40px 80px -30px rgba(8,2,6,.75),
+      0 12px 30px -12px rgba(8,2,6,.55),
+      inset 0 0 60px rgba(160,120,70,.10)}
+  .back::after{content:"";position:absolute;inset:0;border-radius:12px;
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:inset 0 0 0 1px rgba(120,90,50,.12)}
 
-  .yr{
-    position:relative;
-    font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;
-    font-size:clamp(86px,17.5vw,224px);line-height:.9;letter-spacing:.05em;
-    background-image:linear-gradient(100deg,#FFF8E8 0%,#FBC98C 18%,#E4798E 52%,#AE68B2 78%,#FFEBCB 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    text-shadow:0 0 70px rgba(255,206,164,.60), 0 0 180px rgba(232,150,170,.38);
-    animation:arrive 4.6s cubic-bezier(.16,.7,.2,1) both;
-  }
-  @keyframes arrive{
-    0%{opacity:0;transform:scale(.90)}
-    55%{opacity:1}
-    100%{opacity:1;transform:scale(1)}}
+  /* the card that rises out */
+  .card{position:absolute;left:5%;right:5%;bottom:5%;height:96%;z-index:2;
+    background:
+      radial-gradient(130% 100% at 28% 6%, #FFFDF7 0%, #FCF6E9 46%, #F6EBD5 100%);
+    box-shadow:0 -6px 24px rgba(10,2,8,.26), 0 18px 44px -18px rgba(10,2,8,.55),
+      inset 0 0 0 1px rgba(255,255,255,.7), inset 0 0 40px rgba(170,130,80,.08);
+    border-radius:10px;
+    padding:clamp(12px,2.6vw,24px) clamp(12px,2.6vw,22px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(2px,1vw,10px);
+    transform:translateY(4%);
+    transition:transform 2.2s cubic-bezier(.2,.75,.18,1) .55s, box-shadow 2s ease;
+    overflow:hidden}
+  .card::after{content:"";position:absolute;inset:6px;border:1px solid rgba(160,120,70,.22);
+    border-radius:6px;pointer-events:none}
+  body.open .card{transform:translateY(-53%);
+    box-shadow:0 -10px 34px rgba(10,2,8,.32), 0 26px 60px -20px rgba(10,2,8,.6),
+      inset 0 0 0 1px rgba(255,255,255,.6), inset 0 0 46px rgba(170,130,80,.12)}
 
-  .wish{
-    font-family:"Amiri","Cormorant Garamond",serif;font-weight:400;
-    font-size:clamp(19px,3.5vw,33px);
-    color:rgba(252,240,228,.90);
-    text-shadow:0 0 30px rgba(255,200,160,.30);
-    opacity:0;animation:wishIn 3.6s ease 1.6s both;
-  }
-  @keyframes wishIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  /* the envelope's upper body, hides the card until the flap is open */
+  .mask{position:absolute;left:0;right:0;top:0;height:56%;z-index:3;border-radius:12px 12px 0 0;
+    background:linear-gradient(178deg,#FFFBF0 0%, #F8EDD9 44%, #EDDDC0 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.85), inset 0 -18px 30px -22px rgba(120,90,50,.45);
+    transition:z-index 0s linear .78s}
+  body.open .mask{z-index:0}
 
-  /* ---------- sparse metallic confetti ---------- */
-  .confetti{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-  .confetti b{
-    position:absolute;top:0;display:block;border-radius:1px;
-    background-image:linear-gradient(118deg,#FBF0DC 0%,#D9C3A6 34%,#8C7C82 50%,#EBD9C2 70%,#B7A69C 100%);
-    box-shadow:0 0 6px rgba(255,232,206,.20);
-    animation:fall linear forwards;will-change:transform,opacity}
-  @keyframes fall{
-    0%{transform:translate3d(0,-14vh,0) rotate(0deg);opacity:0}
-    9%{opacity:.92}
-    100%{transform:translate3d(var(--dx),112vh,0) rotate(var(--rz));opacity:.80}}
+  /* pocket front */
+  .pocket{position:absolute;inset:0;z-index:5;border-radius:12px;
+    clip-path:polygon(0 100%, 0 56%, 50% 33%, 100% 56%, 100% 100%);
+    background:linear-gradient(172deg,#FFF9EC 0%, #F3E6CD 46%, #E4D2B0 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.8), inset 0 26px 40px -30px rgba(120,90,50,.5)}
+  .pocket::after{content:"";position:absolute;left:0;right:0;top:33%;height:1px;
+    background:linear-gradient(90deg,rgba(160,120,70,0),rgba(160,120,70,.28),rgba(160,120,70,0))}
 
-  /* ---------- phones ---------- */
+  /* flap */
+  .flap{position:absolute;left:0;right:0;top:0;height:46%;z-index:4;
+    transform-origin:top center;transform:rotateX(0deg);
+    transition:transform 1.5s cubic-bezier(.6,.02,.3,1), z-index 0s linear .78s;
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    background:linear-gradient(178deg,#FFFDF6 0%, #FBF2E1 46%, #F0E1C6 100%);
+    filter:drop-shadow(0 6px 10px rgba(112,80,42,.30))}
+  body.open .flap{transform:rotateX(-177deg);z-index:0}
+
+  /* wax seal */
+  .seal{position:absolute;left:50%;top:46%;width:clamp(62px,14%,94px);aspect-ratio:1;
+    transform:translate(-50%,-50%);z-index:8;pointer-events:none;
+    filter:drop-shadow(0 6px 10px rgba(60,6,16,.45))}
+  .seal i{position:absolute;inset:0;display:block;
+    background:
+      radial-gradient(circle at 36% 30%, #C8354C 0%, #A3203A 34%, #7E1329 68%, #5C0C1E 100%);
+    box-shadow:inset 0 2px 6px rgba(255,180,180,.35), inset 0 -4px 10px rgba(50,4,12,.55)}
+  .seal .l{clip-path:polygon(0 0,52% 0,47% 16%,54% 31%,46% 47%,53% 63%,47% 80%,52% 100%,0 100%);
+    border-radius:48% 0 0 48% / 50% 0 0 50%}
+  .seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,47% 80%,53% 63%,46% 47%,54% 31%,47% 16%);
+    border-radius:0 48% 48% 0 / 0 50% 50% 0}
+  .seal b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+    font-size:calc(clamp(62px,14%,94px) * .30);letter-spacing:.06em;
+    color:rgba(255,214,206,.86);
+    text-shadow:0 1px 0 rgba(80,8,20,.6), 0 -1px 0 rgba(255,190,180,.25);
+    transition:opacity .5s ease}
+  .seal .l{transition:transform 1.05s cubic-bezier(.3,.9,.2,1), opacity 1s ease .15s}
+  .seal .r{transition:transform 1.05s cubic-bezier(.3,.9,.2,1), opacity 1s ease .15s}
+  body.open .seal .l{transform:translate(-38%,10%) rotate(-26deg) scale(.94);opacity:0}
+  body.open .seal .r{transform:translate(38%,10%) rotate(26deg) scale(.94);opacity:0}
+  body.open .seal b{opacity:0}
+
+  /* countdown printed on the envelope */
+  .env-face{position:absolute;left:0;right:0;bottom:0;height:44%;z-index:6;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(6px,1.4vw,14px);padding:0 8% 6%;
+    transition:opacity .9s ease}
+  body.open .env-face{opacity:0}
+
+  .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2.2vw,26px);
+    align-items:start;width:100%}
+  .unit{display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.6vw,7px);min-width:0}
+  .val{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:.9;
+    font-variant-numeric:lining-nums;letter-spacing:.01em}
+  .lab{letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+
+  .env-face .val{font-size:clamp(26px,6.4vw,52px);color:var(--ink);
+    text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .env-face .lab{font-size:clamp(8px,.95vw,11px);color:rgba(90,32,48,.72);font-family:"Amiri",serif;
+    letter-spacing:0;text-transform:none}
+
+  .hint{font-family:"Amiri",serif;font-size:clamp(11px,1.5vw,15px);
+    color:rgba(90,32,48,.72);letter-spacing:.02em;
+    display:flex;align-items:center;gap:.5em;opacity:.9}
+  .hint::after{content:"";width:clamp(18px,3vw,34px);height:1px;background:rgba(90,32,48,.3)}
+  .hint::before{content:"";width:clamp(18px,3vw,34px);height:1px;background:rgba(90,32,48,.3)}
+  .pulse{animation:pulse 3.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* countdown on the card */
+  .card-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,2vw,24px);
+    width:100%;align-items:start;overflow:hidden;max-height:200px;
+    transition:opacity 1.4s ease, transform 1.6s ease, max-height .9s ease .2s}
+  .card-count .val{font-size:clamp(30px,6.6vw,62px);color:var(--ink);
+    background-image:linear-gradient(174deg,#5B1526 0%,#7E2338 55%,#4A1020 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .card-count .lab{font-size:clamp(8px,1.1vw,11px);color:rgba(90,32,48,.70);
+    font-family:"Amiri",serif;letter-spacing:0;text-transform:none}
+  body.dawn .card-count{opacity:0;transform:translateY(-6px);max-height:0;margin:0}
+
+  /* make a wish */
+  .wishbox{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,12px);
+    margin:clamp(4px,1.2vw,12px) 0 0;transition:opacity 1.2s ease}
+  .starbtn{flex:0 0 auto;width:clamp(30px,3.8vw,42px);height:clamp(30px,3.8vw,42px);
+    padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;
+    filter:drop-shadow(0 0 10px rgba(233,203,132,.55));transition:transform .4s ease}
+  .starbtn svg{width:100%;height:100%;display:block;overflow:visible}
+  .starbtn:hover{transform:scale(1.08)}
+  .starbtn:focus-visible{outline:2px solid rgba(184,145,47,.8);outline-offset:4px;border-radius:50%}
+  .starbtn .glow{animation:starPulse 2.8s ease-in-out infinite}
+  .eyes{transform-box:fill-box;transform-origin:center;animation:blink 7.4s ease-in-out infinite}
+  @keyframes blink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+  .eyes.narrow{animation:blink 5.2s ease-in-out infinite;transform:scaleY(.62)}
+  .eyes.closed{animation:none;transform:scaleY(.1)}
+  @keyframes starPulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .wishline{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+    font-size:clamp(11.5px,1.65vw,16px);letter-spacing:.015em;color:#6B1526;
+    text-align:right;line-height:1.25}
+  .wishline .e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size:.92em;vertical-align:-.06em}
+  body.wished .starbtn{opacity:.55;filter:none;cursor:default}
+  body.wished .starbtn .glow{animation:none;opacity:0}
+  body.dawn .wishbox{margin-top:0;transform:scale(.94)}
+  body.dawn .wishline{font-size:clamp(10.5px,1.3vw,13px);color:#7E1329}
+
+  /* the star that lifts off */
+  #rise{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+  #rise i{position:absolute;display:block;width:30px;height:30px;
+    transform:translate(-50%,-50%);
+    animation:rise 2.4s cubic-bezier(.25,.6,.3,1) forwards}
+  @keyframes rise{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(0)}
+    18%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}
+    100%{opacity:0;transform:translate(-50%,calc(-50% - 56vh)) scale(.55) rotate(28deg)}}
+  #rise b{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF3C8;
+    box-shadow:0 0 8px rgba(233,203,132,.9);animation:riseSpark 1.8s ease-out forwards}
+  @keyframes riseSpark{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.4)}}
+
+  /* her message */
+  .msg{width:100%;max-width:34em;margin:clamp(8px,2vw,20px) auto 0;
+    display:flex;flex-direction:column;gap:.62em;text-align:center;
+    font-size:clamp(11px,1.16vw,13.5px);line-height:1.45;color:#5B1526;
+    transition:opacity 1.2s ease}
+  .msg p{margin:0;opacity:.9}
+  .msg p:last-child{font-style:italic;opacity:1;letter-spacing:.01em}
+  .msg p + p{margin-top:.1em}
+  body.dawn .msg{font-size:clamp(9.6px,1.08vw,12px);opacity:.86;margin-top:clamp(4px,1.2vw,12px)}
+
+  /* the greeting */
+  .greet{position:relative;z-index:2;order:-1;width:100%;display:none;flex-direction:column;
+    align-items:center;justify-content:center;gap:clamp(1px,.7vw,8px);
+    padding:0 2% .1em;opacity:0;pointer-events:none;transition:opacity 2.4s ease .9s}
+  body.dawn .greet{display:flex;opacity:1}
+  .greet .top{font-size:clamp(10px,1.35vw,13px);letter-spacing:.46em;text-transform:uppercase;
+    color:#8A6516;font-weight:500;opacity:1;margin-bottom:.25em}
+  .greet .yr{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;
+    font-size:clamp(46px,9.4vw,84px);line-height:1;letter-spacing:.06em;
+    background-image:linear-gradient(96deg,#7E5C12 0%,#B8912F 18%,#EBD69B 38%,#9A7318 56%,#E2BE63 76%,#6E4F0C 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 1px 0 rgba(255,255,255,.55), 0 0 22px rgba(233,203,132,.35);
+    animation:sheen 7s linear infinite}
+  @keyframes sheen{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+  .greet .wish{font-family:"Amiri",serif;font-size:clamp(14px,2.9vw,24px);
+    color:#5B1526;opacity:.92;margin-top:.35em;text-align:center}
+  .spark{position:absolute;inset:0;pointer-events:none}
+  .spark s{position:absolute;display:block;width:3px;height:3px;border-radius:50%;
+    background:radial-gradient(circle,#FFF8DC 0%,#E9CB84 55%,rgba(233,203,132,0) 72%);
+    animation:twinkle 4.2s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.95;transform:scale(1.15)}}
+
+  /* fireworks */
+  #fw{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 2s ease}
+  body.dawn #fw{opacity:1}
+
   @media (max-width:600px){
-    .count{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,6vw,34px) clamp(8px,4vw,22px)}
-    .val{font-size:clamp(58px,17vw,86px)}
-    .panel{width:min(92vw,520px);padding:clamp(26px,7vw,42px) clamp(16px,5vw,28px)}
-    .yr{font-size:clamp(72px,23vw,120px)}
+    .scene{width:92vw}
+    .envelope{aspect-ratio:1.06/1}
+    .count{gap:4px}
+    .env-face{padding:0 6% 5%}
+    .msg{font-size:10px;line-height:1.42;gap:.45em}
+    .card{padding:10px 10px 16px}
+    .card-count .val{font-size:clamp(28px,8.4vw,40px)}
+    .greet .yr{font-size:clamp(40px,11vw,56px)}
+    body.open .envelope{transform:translateY(min(11vh,86px))}
   }
   @media (max-height:520px){
-    .panel{padding:18px 22px}
-    .val{font-size:clamp(34px,7.6vh,62px)}
-    .lab{font-size:9px}
-    .yr{font-size:clamp(48px,12vh,86px)}
+    .envelope{aspect-ratio:2/1;width:min(64vw,420px)}
+    body.open .envelope{transform:translateY(14px)}
+    .card-count .val{font-size:clamp(24px,5vh,44px)}
+    .greet .yr{font-size:clamp(30px,7.4vh,58px)}
   }
-
   @media (prefers-reduced-motion:reduce){
-    .blob,.motes i,.shine,.val,.yr,.wish{animation:none!important}
-    .confetti{display:none}
-    body.dawn .finale{opacity:1}
+    .bg i,.greet .yr,.spark s,.pulse{animation:none!important}
+    .envelope,.card,.flap,.seal .l,.seal .r{transition-duration:.5s!important}
+    .flap{transition-delay:0s!important}
   }
 </style>
 </head>
 <body>
+<div class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<div class="warm"></div>
+<canvas id="fw"></canvas>
+<div id="rise"></div>
+<div class="grain"></div>
 
-<div class="sky" aria-hidden="true">
-  <span class="blob b1"></span>
-  <span class="blob b2"></span>
-  <span class="blob b3"></span>
-  <span class="blob b4"></span>
-  <span class="blob b5"></span>
+<div class="stage">
+  <div class="scene" id="scene" role="button" tabindex="0" aria-label="اضغط لفتح بطاقة السنة الجديدة" aria-expanded="false">
+    <div class="envelope" id="envelope">
+      <div class="back paper"></div>
+
+      <div class="card">
+        <div class="card-count" aria-hidden="false">
+          <div class="unit"><span class="val" id="cd">00</span><span class="lab">يوم</span></div>
+          <div class="unit"><span class="val" id="ch">00</span><span class="lab">ساعة</span></div>
+          <div class="unit"><span class="val" id="cm">00</span><span class="lab">دقيقة</span></div>
+          <div class="unit"><span class="val" id="cs">00</span><span class="lab">ثانية</span></div>
+        </div>
+        <div class="wishbox">
+          <button class="starbtn" id="starbtn" type="button" aria-label="Make a wish" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <radialGradient id="gs" cx="40%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#FFFCF1"/>
+                  <stop offset="52%" stop-color="#FBF2DD"/>
+                  <stop offset="100%" stop-color="#F0E0BC"/>
+                </radialGradient>
+              </defs>
+              <circle class="glow" cx="12" cy="12" r="11.3" fill="rgba(243,222,158,.18)"/>
+              <path d="M12 2.15l2.86 6.02 6.64.86-4.9 4.6 1.27 6.54L12 16.92 6.13 20.17l1.27-6.54-4.9-4.6 6.64-.86z"
+                    fill="url(#gs)" stroke="#C79B36" stroke-width=".55" stroke-linejoin="round"/>
+              <g id="eyeTrack">
+                <g class="eyes">
+                  <ellipse cx="10.25" cy="10.35" rx=".78" ry=".92" fill="#4E3110"/>
+                  <ellipse cx="13.75" cy="10.35" rx=".78" ry=".92" fill="#4E3110"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+          <div class="wishline" id="wishline">Make a wish. Come on <span class="e">👀</span></div>
+        </div>
+        <div class="msg">
+          <p>Inshallah this year is kind to you.</p>
+          <p>Inshallah it gives back what the hard days took, opens the doors you have been standing outside of, and brings you what you have been waiting for.</p>
+          <p>The hard part is behind you. The best part is still coming.</p>
+          <p>Happy New Year.</p>
+        </div>
+        <div class="greet">
+          <div class="spark" id="spark"></div>
+          <div class="top">Happy New Year</div>
+          <div class="yr">2027</div>
+          <div class="wish">كل سنة وأنتم طيبين</div>
+        </div>
+      </div>
+
+      <div class="mask"></div>
+      <div class="pocket"></div>
+
+      <div class="env-face">
+        <div class="count">
+          <div class="unit"><span class="val" id="ed">00</span><span class="lab">يوم</span></div>
+          <div class="unit"><span class="val" id="eh">00</span><span class="lab">ساعة</span></div>
+          <div class="unit"><span class="val" id="em">00</span><span class="lab">دقيقة</span></div>
+          <div class="unit"><span class="val" id="es">00</span><span class="lab">ثانية</span></div>
+        </div>
+        <div class="hint pulse" id="hint">اضغط لفتح الرسالة</div>
+      </div>
+
+      <div class="flap"></div>
+
+      <div class="seal" aria-hidden="true"><i class="l"></i><i class="r"></i><b>2027</b></div>
+    </div>
+  </div>
 </div>
-<div class="warm" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="motes" id="motes" aria-hidden="true"></div>
-
-<main class="stage">
-  <section class="panel">
-    <div class="shine" aria-hidden="true"></div>
-
-    <div class="count" id="count" role="timer" aria-live="off">
-      <div class="unit"><div class="val" data-u="d">0</div><div class="lab">يوم</div></div>
-      <div class="unit"><div class="val" data-u="h">00</div><div class="lab">ساعة</div></div>
-      <div class="unit"><div class="val" data-u="m">00</div><div class="lab">دقيقة</div></div>
-      <div class="unit"><div class="val" data-u="s">00</div><div class="lab">ثانية</div></div>
-    </div>
-
-    <div class="finale" id="finale" aria-hidden="true">
-      <div class="yr">2027</div>
-      <div class="wish">كل سنة وأنتم طيبين</div>
-    </div>
-  </section>
-</main>
-
-<div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script>
 (function(){
-  var target = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var motes = document.getElementById('motes');
-  var confetti = document.getElementById('confetti');
-  var vals = {};
-  var units = document.querySelectorAll('.val');
-  for (var i = 0; i < units.length; i++){ vals[units[i].getAttribute('data-u')] = units[i]; }
+  var scene = document.getElementById('scene');
+  var body  = document.body;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* slow light in the air */
-  function seedMotes(){
-    if (reduce) return;
-    var n = window.innerWidth < 620 ? 12 : 22;
-    for (var i = 0; i < n; i++){
-      var m = document.createElement('i');
-      var s = 2 + Math.random() * 5;
-      m.style.width = s.toFixed(1) + 'px';
-      m.style.height = s.toFixed(1) + 'px';
-      m.style.left = (Math.random() * 100).toFixed(2) + '%';
-      m.style.top = (20 + Math.random() * 80).toFixed(2) + '%';
-      m.style.setProperty('--op', (.18 + Math.random() * .30).toFixed(2));
-      m.style.setProperty('--dx', ((Math.random() * 2 - 1) * 90).toFixed(0) + 'px');
-      m.style.animationDuration = (34 + Math.random() * 46).toFixed(0) + 's';
-      m.style.animationDelay = (-Math.random() * 60).toFixed(0) + 's';
-      motes.appendChild(m);
-    }
-  }
+  var TARGET = new Date(2027, 0, 1, 0, 0, 0, 0);
 
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function set(id, v){
+    var el = document.getElementById(id);
+    if (el && el.textContent !== v){ el.textContent = v; }
+  }
+  var ids = ['cd','ch','cm','cs','ed','eh','em','es'];
 
-  function setVal(k, v){
-    var el = vals[k];
-    if (!el || el.textContent === v) return;
-    el.textContent = v;
-    el.style.animation = 'none';
-    void el.offsetWidth;
-    el.style.animation = '';
+  var opened = false, dawned = false;
+
+  function tick(){
+    var now = Date.now();
+    var t = Math.max(0, Math.floor((TARGET.getTime() - now) / 1000));
+    var d = Math.floor(t / 86400);
+    var h = Math.floor((t % 86400) / 3600);
+    var m = Math.floor((t % 3600) / 60);
+    var s = t % 60;
+    set('cd', pad(d)); set('ch', pad(h)); set('cm', pad(m)); set('cs', pad(s));
+    set('ed', pad(d)); set('eh', pad(h)); set('em', pad(m)); set('es', pad(s));
+    if (t <= 0 && !dawned){ dawn(); }
+    else if (t <= 0){ }
+    return t;
   }
 
-  function seedConfetti(){
-    if (reduce) return;
-    var n = window.innerWidth < 620 ? 14 : 20;
-    for (var i = 0; i < n; i++){
-      var b = document.createElement('b');
-      var w = 5 + Math.random() * 5;
-      b.style.width = w.toFixed(1) + 'px';
-      b.style.height = (9 + Math.random() * 8).toFixed(1) + 'px';
-      b.style.left = (Math.random() * 98).toFixed(2) + '%';
-      b.style.setProperty('--dx', ((Math.random() * 2 - 1) * 90).toFixed(0) + 'px');
-      b.style.setProperty('--rz', ((Math.random() * 2 - 1) * 300).toFixed(0) + 'deg');
-      b.style.animationDuration = (14 + Math.random() * 9).toFixed(1) + 's';
-      b.style.animationDelay = (Math.random() * 6).toFixed(1) + 's';
-      confetti.appendChild(b);
-      (function(el){ el.addEventListener('animationend', function(){ el.remove(); }); })(b);
+  function open(instant){
+    if (opened) return;
+    opened = true;
+    body.classList.add('open');
+    scene.setAttribute('aria-expanded','true');
+    scene.setAttribute('aria-label','بطاقة السنة الجديدة');
+    var hint = document.getElementById('hint');
+    if (hint) hint.remove();
+    if (instant){
+      var kill = document.querySelectorAll('.envelope,.card,.flap,.seal .l,.seal .r');
+      for (var i=0;i<kill.length;i++){ kill[i].style.transitionDuration = '0.01s'; kill[i].style.transitionDelay='0s'; }
     }
   }
 
-  var dawned = false;
   function dawn(){
     if (dawned) return;
     dawned = true;
-    document.body.classList.add('dawn');
-    seedConfetti();
+    if (!body.classList.contains('wished')) paintLine(SKIP_LINE);
+    body.classList.add('dawn');
+    if (!reduced) startFireworks();
   }
 
-  function tick(){
-    var diff = target - Date.now();
-    if (diff <= 0){
-      setVal('d', '0'); setVal('h', '00'); setVal('m', '00'); setVal('s', '00');
-      dawn();
-      return;
+  function sparkle(){
+    var host = document.getElementById('spark');
+    if (!host) return;
+    for (var i=0;i<16;i++){
+      var s = document.createElement('s');
+      s.style.left = (6 + Math.random()*88).toFixed(2) + '%';
+      s.style.top  = (8 + Math.random()*80).toFixed(2) + '%';
+      var d = (Math.random()*3.4).toFixed(2);
+      s.style.animationDelay = d + 's';
+      s.style.animationDuration = (3.2 + Math.random()*2.6).toFixed(2) + 's';
+      var sc = 0.7 + Math.random()*1.5;
+      s.style.width = s.style.height = (2*sc).toFixed(1) + 'px';
+      host.appendChild(s);
     }
-    var t = Math.floor(diff / 1000);
-    setVal('d', pad(Math.floor(t / 86400)));
-    setVal('h', pad(Math.floor((t % 86400) / 3600)));
-    setVal('m', pad(Math.floor((t % 3600) / 60)));
-    setVal('s', pad(t % 60));
-    setTimeout(tick, 1000 - (Date.now() % 1000) + 12);
   }
 
-  seedMotes();
-  if (target - Date.now() <= 0){
-    document.body.classList.add('dawn');
-    dawned = true;
-    seedConfetti();
+  /* ---------- fireworks ---------- */
+  var cv = document.getElementById('fw'), ctx = cv.getContext('2d');
+  var parts = [], raf = null, last = 0, nextBurst = 0, dpr = 1;
+  function size(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.floor(innerWidth * dpr);
+    cv.height = Math.floor(innerHeight * dpr);
+    cv.style.width = innerWidth + 'px';
+    cv.style.height = innerHeight + 'px';
   }
+  addEventListener('resize', size);
+  size();
+
+  var COLS = ['#F3DE9E','#E9CB84','#FFF6D8','#F2A9B4','#D98A9E','#FFE9B0'];
+  function burst(){
+    var cx = (0.16 + Math.random()*0.68) * innerWidth;
+    var cy = (0.10 + Math.random()*0.42) * innerHeight;
+    var n = innerWidth < 620 ? 44 : 74;
+    var col = COLS[(Math.random()*COLS.length)|0];
+    var power = (innerWidth < 620 ? 2.1 : 3.0) * (0.8 + Math.random()*0.5);
+    for (var i=0;i<n;i++){
+      var a = (i/n) * Math.PI*2 + Math.random()*0.08;
+      var sp = power * (0.55 + Math.random()*0.7);
+      parts.push({
+        x:cx, y:cy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+        life:1, decay:0.006 + Math.random()*0.006,
+        col: Math.random() < .22 ? COLS[(Math.random()*COLS.length)|0] : col,
+        w: 1 + Math.random()*1.2
+      });
+    }
+  }
+
+  function frame(ts){
+    raf = requestAnimationFrame(frame);
+    if (!last) last = ts;
+    var dt = Math.min(48, ts - last) / 16.7; last = ts;
+
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.globalCompositeOperation = 'lighter';
+
+    if (ts > nextBurst){
+      burst();
+      if (Math.random() < .35) setTimeout(burst, 220);
+      nextBurst = ts + 900 + Math.random()*900;
+    }
+
+    for (var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      p.vy += 0.045*dt; p.vx *= (1 - 0.006*dt); p.vy *= (1 - 0.006*dt);
+      p.life -= p.decay*dt;
+      if (p.life <= 0 || p.y > innerHeight + 40){ parts.splice(i,1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life) * 0.95;
+      ctx.fillStyle = p.col;
+      ctx.beginPath();
+      ctx.arc(p.x*dpr, p.y*dpr, p.w*dpr*(0.6+p.life*0.6), 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function startFireworks(){
+    if (raf) return;
+    burst();
+    nextBurst = performance.now() + 700;
+    raf = requestAnimationFrame(frame);
+  }
+
+  var SKIP_LINE = 'You skipped it last year. Not this one <span class="e">\u2728</span>';
+  var FIRM_LINE = 'Still here. Still waiting. Make a wish <span class="e">\uD83D\uDC40</span>';
+  function paintLine(html){
+    var line = document.getElementById('wishline');
+    if (line) line.innerHTML = html;
+  }
+
+  /* ---------- the wish ---------- */
+  var WISH_KEY = 'ny2027-wish';
+  function wishMade(){
+    try { return localStorage.getItem(WISH_KEY) === '1'; } catch(e){ return false; }
+  }
+  function markWished(){
+    body.classList.add('wished');
+    var line = document.getElementById('wishline');
+    var btn  = document.getElementById('starbtn');
+    if (line) line.innerHTML = 'Wish made. Hold on to it <span class="e">\uD83C\uDF19</span>';
+    if (btn){ btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label','Wish made'); }
+  }
+  function makeWish(e){
+    if (e){ e.preventDefault(); e.stopPropagation(); }
+    if (body.classList.contains('wished')) return;
+    var btn = document.getElementById('starbtn');
+    var eyes = document.querySelector('#starbtn .eyes');
+    if (eyes){ eyes.classList.remove('narrow'); eyes.classList.add('closed'); }
+    var layer = document.getElementById('rise');
+    if (btn && layer){
+      var r = btn.getBoundingClientRect();
+      var cx = r.left + r.width/2, cy = r.top + r.height/2;
+      var i = document.createElement('i');
+      i.style.left = cx + 'px'; i.style.top = cy + 'px';
+      i.style.width = i.style.height = r.width + 'px';
+      var svg = btn.querySelector('svg');
+      if (svg) i.appendChild(svg.cloneNode(true));
+      layer.appendChild(i);
+      for (var k=0;k<8;k++){
+        var sp = document.createElement('b');
+        sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
+        sp.style.setProperty('--sx', ((Math.random()-.5)*110).toFixed(0) + 'px');
+        sp.style.setProperty('--sy', (-40 - Math.random()*120).toFixed(0) + 'px');
+        sp.style.animationDelay = (Math.random()*.4).toFixed(2) + 's';
+        layer.appendChild(sp);
+      }
+      setTimeout(function(){ layer.innerHTML = ''; }, 2700);
+    }
+    markWished();
+    try { localStorage.setItem(WISH_KEY, '1'); } catch(e2){}
+  }
+
+  /* ---------- the star's face ---------- */
+  var starEl = document.getElementById('starbtn');
+  var eyeTrack = document.getElementById('eyeTrack');
+  var eyeGroup = document.querySelector('#starbtn .eyes');
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  if (starEl && eyeTrack && fine){
+    addEventListener('pointermove', function(e){
+      var r = starEl.getBoundingClientRect();
+      var cx = r.left + r.width/2, cy = r.top + r.height/2;
+      var dx = e.clientX - cx, dy = e.clientY - cy;
+      var d = Math.hypot(dx, dy) || 1;
+      var k = Math.min(1, d / 240);
+      var ox = (dx/d) * 1.15 * k, oy = (dy/d) * 1.15 * k;
+      eyeTrack.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ')');
+    }, {passive:true});
+  }
+
+  setTimeout(function(){
+    if (!body.classList.contains('wished') && eyeGroup) eyeGroup.classList.add('narrow');
+  }, 16000);
+  setTimeout(function(){
+    if (!body.classList.contains('wished') && !body.classList.contains('dawn')) paintLine(FIRM_LINE);
+  }, 26000);
+
+  /* ---------- wiring ---------- */
+  function activate(e){
+    if (e && e.type === 'keydown' && !(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) return;
+    if (e) e.preventDefault();
+    open(false);
+  }
+  scene.addEventListener('click', activate);
+  scene.addEventListener('keydown', activate);
+
+  sparkle();
+
+  var starBtn = document.getElementById('starbtn');
+  if (starBtn){
+    starBtn.addEventListener('click', makeWish);
+    starBtn.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ makeWish(e); }
+      else { e.stopPropagation(); }
+    });
+  }
+  if (wishMade()) markWished();
+
+  // if they arrive after midnight: card already open, greeting already showing
+  if (Date.now() >= TARGET.getTime()){
+    open(true);
+    setTimeout(function(){ dawn(); }, reduced ? 0 : 120);
+  }
+
   tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body>
