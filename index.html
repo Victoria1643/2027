@@ -19,7 +19,7 @@
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
-    margin:0;background:#070108;color:var(--cream);
+    margin:0;background:#1A0810;color:var(--cream);
     font-family:"Cormorant Garamond",Georgia,serif;
     -webkit-font-smoothing:antialiased;overflow:hidden;
   }
@@ -27,11 +27,11 @@
   /* ---------- wine velvet ---------- */
   .room{position:fixed;inset:0;z-index:0;
     background:
-      radial-gradient(120% 78% at 50% 0%, rgba(138,24,56,.6) 0%, rgba(80,12,32,.44) 34%, rgba(22,3,10,0) 72%),
-      radial-gradient(100% 66% at 8% 94%, rgba(116,18,46,.6) 0%, rgba(32,4,14,0) 68%),
-      radial-gradient(92% 60% at 94% 86%, rgba(102,14,40,.55) 0%, rgba(26,3,10,0) 66%),
-      radial-gradient(70% 44% at 50% 52%, rgba(62,8,24,.5) 0%, rgba(14,2,8,0) 72%),
-      linear-gradient(180deg,#15040D 0%,#0A0208 48%,#050106 100%)}
+      radial-gradient(118% 76% at 50% 0%, rgba(72,16,31,.92) 0%, rgba(46,11,23,.62) 34%, rgba(26,8,16,0) 74%),
+      radial-gradient(100% 66% at 8% 94%, rgba(64,14,28,.85) 0%, rgba(26,8,16,0) 70%),
+      radial-gradient(92% 60% at 94% 86%, rgba(58,13,26,.8) 0%, rgba(26,8,16,0) 68%),
+      radial-gradient(74% 46% at 50% 52%, rgba(40,10,20,.75) 0%, rgba(26,8,16,0) 74%),
+      linear-gradient(180deg,#1A0810 0%,#150610 46%,#120510 100%)}
   .room::before{content:"";position:absolute;inset:-20%;
     background:
       radial-gradient(closest-side at 24% 20%, rgba(214,148,72,.16), rgba(214,148,72,0) 70%),
@@ -339,6 +339,23 @@
   };
 
   Glit.prototype.buildBase = function(){
+    if (this.o.solid){
+      var cs = this.bctx, ws = this.base.width, hs = this.base.height;
+      cs.setTransform(1,0,0,1,0,0);
+      cs.globalCompositeOperation = 'source-over';
+      cs.clearRect(0,0,ws,hs);
+      cs.textAlign = 'center'; cs.textBaseline = 'middle';
+      cs.fillStyle = this.o.solid;
+      if (this.items){
+        for (var j2=0;j2<this.items.length;j2++){
+          var ij = this.items[j2];
+          cs.font = (this.o.weight||700) + ' ' + (ij.size*DPR) + 'px ' + SERIF;
+          cs.fillText(ij.text, ij.x*DPR, ij.y*DPR);
+        }
+      }
+      this.glints = [];
+      return;
+    }
     ensureTiles();
     var c = this.bctx, w = this.base.width, h = this.base.height;
     c.setTransform(1,0,0,1,0,0);
@@ -389,6 +406,7 @@
     c.globalCompositeOperation = 'source-over';
     c.clearRect(0,0,w,h);
     c.drawImage(this.base, 0, 0);
+    if (this.o.solid) return;
     var band = w*0.30;
     var sx = -band + ((t*0.000052 + this.phase) % 1.55) * (w + band*2);
     var g = c.createLinearGradient(sx-band, 0, sx+band, h*0.55);
@@ -485,7 +503,7 @@
       var el = lb.children[i];
       if (el){
         el.style.left = p[0] + 'px';
-        el.style.top = (p[1] + size*0.42 + 11) + 'px';
+        el.style.top = (p[1] + size*0.40 + 19) + 'px';
       }
     }
     gCount.buildMask();
@@ -648,7 +666,7 @@
   makeSprites();
   gHero  = new Glit('gHero',  'HAPPY NEW YEAR', { weight:700, track:0.015, lh:1.16 });
   gYear  = new Glit('gYear',  '2027',           { weight:700, track:0.02,  lh:1.06 });
-  gCount = new Glit('gCount', parts().join(' '), { weight:600, dense:true });
+  gCount = new Glit('gCount', parts().join(' '), { weight:500, solid:'#4A3315' });
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layout(); tick(); });
   window.addEventListener('resize', function(){ layout(); }, {passive:true});
