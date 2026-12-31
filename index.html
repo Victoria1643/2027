@@ -1,252 +1,172 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3A0A1E">
-<title>2027 — Happy New Year</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="description" content="Happy New Year 2027">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  *,*::before,*::after{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#25060F}
   :root{
-    --gold:#F3DFA8;
-    --gold-hi:#FFF8E2;
-    --gold-deep:#C9A24A;
+    --ink:#2A1410;
+    --cream:#F7EEDC;
     --champagne:#F3DFA8;
-    --champagne-hi:#FFF8E2;
-    --wine-deep:#12030A;
-    --cream:#FBF3E2;
-    --ink:#5B1526;
+    --gold:#C29345;
+    --wine:#3A0A18;
   }
+  *{box-sizing:border-box}
+  html,body{height:100%}
   body{
-    color:#F7EDDB;
+    margin:0;background:#08020A;color:var(--cream);
     font-family:"Cormorant Garamond",Georgia,serif;
-    overflow:hidden;
     -webkit-font-smoothing:antialiased;
-    -webkit-tap-highlight-color:transparent;
+    overflow:hidden;
   }
 
-  /* ---------- the room ---------- */
-  .room{position:fixed;inset:0;z-index:0;overflow:hidden;
+  /* ---------- velvet ---------- */
+  .room{position:fixed;inset:0;z-index:0;
     background:
-      radial-gradient(78% 62% at 50% 46%, rgba(255,148,96,.20), rgba(255,148,96,0) 70%),
-      radial-gradient(120% 96% at 50% 0%, #6E1436 0%, #4C0F29 26%, #2C0817 60%, #12030A 100%),
-      #12030A}
-  /* champagne light falling from one side */
-  .room::before{content:"";position:absolute;inset:-20%;pointer-events:none;
-    background:linear-gradient(104deg,
-      rgba(255,240,196,.24) 0%, rgba(255,232,180,.10) 22%,
-      rgba(255,232,180,.02) 42%, rgba(255,232,180,0) 62%);
-    mix-blend-mode:screen;animation:sidelight 21s ease-in-out infinite}
-  @keyframes sidelight{0%,100%{transform:translateX(-4%) rotate(-1deg);opacity:.75}
-    50%{transform:translateX(5%) rotate(1deg);opacity:1}}
-  .room::after{content:"";position:absolute;inset:0;
-    background:radial-gradient(48% 38% at 50% 46%, rgba(255,182,116,.22), rgba(255,150,110,0) 72%);
-    mix-blend-mode:screen;animation:breathe 13s ease-in-out infinite}
-  @keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
-
-  .bokeh{position:absolute;inset:0;pointer-events:none}
-  .bokeh i{position:absolute;display:block;border-radius:50%;
-    background:radial-gradient(circle, rgba(255,226,168,.5) 0%, rgba(255,196,150,.18) 42%, rgba(255,180,140,0) 70%);
-    mix-blend-mode:screen;will-change:transform,opacity}
-  .bokeh .k1{width:34vmax;height:34vmax;left:-10vmax;top:-8vmax;animation:drift1 34s ease-in-out infinite alternate}
-  .bokeh .k2{width:26vmax;height:26vmax;right:-8vmax;top:4vmax;animation:drift2 41s ease-in-out infinite alternate}
-  .bokeh .k3{width:22vmax;height:22vmax;left:8vmax;bottom:-10vmax;animation:drift3 47s ease-in-out infinite alternate}
-  .bokeh .k4{width:30vmax;height:30vmax;right:0;bottom:-14vmax;animation:drift1 53s ease-in-out infinite alternate-reverse}
-  .bokeh .k5{width:5vmax;height:5vmax;left:20%;top:30%;opacity:.7;animation:float1 19s ease-in-out infinite alternate}
-  .bokeh .k6{width:3.4vmax;height:3.4vmax;left:76%;top:20%;opacity:.6;animation:float2 23s ease-in-out infinite alternate}
-  .bokeh .k7{width:4.2vmax;height:4.2vmax;left:64%;bottom:22%;opacity:.5;animation:float1 27s ease-in-out infinite alternate-reverse}
-  .bokeh .k8{width:2.6vmax;height:2.6vmax;left:30%;bottom:16%;opacity:.55;animation:float2 31s ease-in-out infinite alternate}
-  @keyframes drift1{to{transform:translate3d(5vmax,4vmax,0) scale(1.14)}}
-  @keyframes drift2{to{transform:translate3d(-6vmax,5vmax,0) scale(1.1)}}
-  @keyframes drift3{to{transform:translate3d(4vmax,-5vmax,0) scale(1.16)}}
-  @keyframes float1{to{transform:translate3d(2vmax,-3vmax,0) scale(1.25);opacity:.85}}
-  @keyframes float2{to{transform:translate3d(-2.4vmax,2.6vmax,0) scale(.85);opacity:.9}}
-
-  .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
-
-  /* ---------- the card ---------- */
-  .stage{position:fixed;inset:0;z-index:4;display:grid;place-items:center;
-    padding:max(18px,3.2vh) 16px}
-  .cardwrap{position:relative;width:min(92vw,660px);height:min(84vh,880px);
-    max-height:calc(100vh - 36px)}
-  .cardglow{position:absolute;inset:-9%;border-radius:50%;
-    background:radial-gradient(closest-side, rgba(255,206,150,.42), rgba(255,170,120,.16) 55%, rgba(255,160,120,0) 78%);
-    filter:blur(14px);mix-blend-mode:screen;animation:glowPulse 9s ease-in-out infinite}
-  @keyframes glowPulse{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
-
-  .card{position:absolute;inset:0;border-radius:3px;overflow:hidden;
+      radial-gradient(120% 78% at 50% 2%, rgba(140,24,56,.62) 0%, rgba(84,12,34,.46) 34%, rgba(24,3,10,0) 72%),
+      radial-gradient(100% 66% at 10% 92%, rgba(118,18,46,.62) 0%, rgba(34,4,14,0) 68%),
+      radial-gradient(92% 60% at 92% 84%, rgba(104,14,40,.55) 0%, rgba(28,3,10,0) 66%),
+      radial-gradient(70% 40% at 50% 56%, rgba(60,8,24,.5) 0%, rgba(16,2,8,0) 70%),
+      linear-gradient(180deg, #14040C 0%, #0B0208 46%, #060107 100%);
+    background-color:#08020A;
+  }
+  .room::before{content:"";position:absolute;inset:-20%;
     background:
-      radial-gradient(130% 100% at 26% 4%, #FFFDF6 0%, var(--cream) 46%, #F2E5CB 100%);
-    box-shadow:
-      0 60px 120px -40px rgba(8,1,6,.9),
-      0 26px 60px -24px rgba(8,1,6,.75),
-      0 0 0 1px rgba(243,223,168,.55) inset,
-      0 0 0 2px rgba(255,248,226,.35) inset,
-      0 0 90px rgba(255,226,170,.26) inset,
-      0 0 60px rgba(243,223,168,.16)}
-  /* fine double border, embossed */
-  .card::before{content:"";position:absolute;inset:clamp(9px,1.4vw,16px);
-    border:1px solid rgba(201,162,74,.85);border-radius:1px;
-    box-shadow:
-      inset 0 0 0 3px rgba(255,252,240,.7),
-      inset 0 0 0 4px rgba(232,200,132,.55),
-      0 0 0 1px rgba(255,248,226,.8),
-      0 0 18px rgba(243,223,168,.28);
-    pointer-events:none;z-index:3}
-  /* light falling across the paper */
-  .card::after{content:"";position:absolute;inset:-30% -60%;z-index:2;pointer-events:none;
-    background:linear-gradient(102deg, rgba(255,248,226,0) 32%, rgba(255,248,226,.62) 46%, rgba(243,223,168,.34) 53%, rgba(255,248,226,0) 67%);
-    mix-blend-mode:soft-light;
-    animation:sheen 17s ease-in-out infinite}
-  @keyframes sheen{0%,100%{transform:translateX(-26%) rotate(0.001deg)}50%{transform:translateX(26%) rotate(0.001deg)}}
+      radial-gradient(closest-side at 26% 22%, rgba(214,148,72,.14), rgba(214,148,72,0) 70%),
+      radial-gradient(closest-side at 78% 68%, rgba(196,60,96,.16), rgba(196,60,96,0) 72%);
+    animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}100%{transform:translate3d(1.8%,1.4%,0) scale(1.06)}}
+  .velvet{position:fixed;inset:0;z-index:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(96deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,0) 1px 4px),
+      repeating-linear-gradient(6deg, rgba(255,255,255,.025) 0 1px, rgba(0,0,0,0) 1px 5px)}
+  .vig{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 44%, rgba(0,0,0,0) 42%, rgba(0,0,0,.55) 82%, rgba(0,0,0,.8) 100%)}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 
-  .card .paper-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% 118%, rgba(120,80,40,.14), rgba(120,80,40,0) 62%)}
+  #sparks{position:fixed;inset:0;z-index:2;display:block;pointer-events:none}
 
-  /* ---------- type on the card ---------- */
-  .labels{position:absolute;inset:0;z-index:5;pointer-events:none}
-  .labels span{position:absolute;transform:translate(-50%,0);
-    font-size:clamp(7.5px,.86vw,11px);letter-spacing:.26em;text-transform:uppercase;
-    color:rgba(122,74,26,.62);white-space:nowrap;transition:opacity 1.1s ease}
+  /* ---------- the column ---------- */
+  .scene{position:relative;z-index:3;height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+    gap:clamp(6px,1.6vh,22px);
+    padding:clamp(10px,2.4vh,30px) clamp(8px,3vw,28px)}
 
-  .msg{position:absolute;left:50%;transform:translateX(-50%) translateY(12px);
-    width:86%;text-align:center;
-    font-size:clamp(11.5px,1.3vw,16px);line-height:1.6;color:var(--ink);
-    opacity:0;transition:opacity 2.2s ease .45s, transform 2.4s ease .45s;z-index:5}
-  .msg p{margin:0 0 .55em;opacity:.92}
-  .msg p:last-child{margin:0;font-style:italic;opacity:1}
-  body.open .msg{opacity:1;transform:translateX(-50%) translateY(0)}
+  .glit{display:block;pointer-events:none;filter:drop-shadow(0 0 16px rgba(232,176,78,.22))}
+  #gHero{width:min(94vw,1180px)}
+  #gYear{width:min(64vw,760px)}
 
-  .sealwrap{position:absolute;left:50%;transform:translateX(-50%);
-    display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,16px);
-    z-index:6;transition:opacity .7s ease}
-  body.open .sealwrap{opacity:0;pointer-events:none}
+  .cd{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.5vh,7px);width:min(78vw,700px)}
+  #gCount{width:100%}
+  .labels{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .labels span{text-align:center;font-size:clamp(6.5px,1.5vw,10.5px);letter-spacing:.34em;text-transform:uppercase;
+    color:rgba(226,196,140,.62);white-space:nowrap}
 
-  .sealbtn{position:relative;width:clamp(70px,9vmin,108px);aspect-ratio:1;
-    border:0;padding:0;background:none;cursor:pointer;
-    filter:drop-shadow(0 12px 24px rgba(60,6,16,.45))}
-  .sealbtn:focus-visible{outline:2px solid rgba(184,145,47,.85);outline-offset:10px;border-radius:50%}
-  .sealbtn .half{position:absolute;inset:0;display:block;border-radius:50%;
-    background:radial-gradient(circle at 36% 28%, #D8455C 0%, #B32642 32%, #8A1630 66%, #5E0C1F 100%);
-    box-shadow:inset 0 2px 8px rgba(255,214,190,.45), inset 0 -6px 14px rgba(48,3,12,.55),
-      inset 0 0 0 2px rgba(243,223,168,.42);
-    transition:transform 1.15s cubic-bezier(.3,.9,.2,1), opacity 1s ease .12s}
-  .sealbtn .half.l{clip-path:polygon(0 0,52% 0,47% 17%,54% 32%,46% 48%,53% 64%,47% 81%,52% 100%,0 100%)}
-  .sealbtn .half.r{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,47% 81%,53% 64%,46% 48%,54% 32%,47% 17%)}
-  .sealbtn .yr{position:absolute;inset:0;display:grid;place-items:center;
-    font-size:clamp(17px,2.3vmin,26px);letter-spacing:.08em;font-weight:500;
-    color:rgba(255,214,206,.9);text-shadow:0 1px 0 rgba(80,8,20,.6);
-    transition:opacity .5s ease}
-  .sealbtn::after{content:"";position:absolute;inset:-16%;border-radius:50%;
-    background:radial-gradient(circle, rgba(255,196,150,.3), rgba(255,196,150,0) 68%);
-    animation:halo 4.8s ease-in-out infinite;pointer-events:none}
-  @keyframes halo{0%,100%{opacity:.3;transform:scale(.94)}50%{opacity:.85;transform:scale(1.06)}}
-  body.cracked .sealbtn .half.l{transform:translate(-46%,14%) rotate(-24deg) scale(.9);opacity:0}
-  body.cracked .sealbtn .half.r{transform:translate(46%,14%) rotate(24deg) scale(.9);opacity:0}
-  body.cracked .sealbtn .yr{opacity:0}
+  /* ---------- the torn paper ---------- */
+  .paper{position:relative;width:min(90vw,530px);margin-top:clamp(4px,1.4vh,18px);
+    transform:rotate(-.35deg)}
+  .paperbg{position:absolute;inset:0;
+    background:
+      radial-gradient(120% 100% at 30% 6%, #FFFDF6 0%, var(--cream) 48%, #EFE0C4 100%);
+    filter:url(#deckle) drop-shadow(0 26px 40px rgba(0,0,0,.62)) drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  .paperinner{position:relative;padding:clamp(16px,3.4vw,26px) clamp(16px,3.8vw,30px) clamp(30px,6vw,40px);
+    color:var(--ink);text-align:center;font-size:clamp(12px,2.4vw,15.5px);line-height:1.64}
+  .paperinner p{margin:0 0 .62em;opacity:.9}
+  .paperinner p:last-of-type{margin:0;font-style:italic;opacity:1}
 
-  .taphint{font-size:clamp(8px,.94vw,11px);letter-spacing:.34em;text-transform:uppercase;
-    color:rgba(122,74,26,.62);white-space:nowrap;display:flex;align-items:center;gap:.85em}
-  .taphint::before,.taphint::after{content:"";width:clamp(14px,2.2vw,30px);height:1px;
-    background:linear-gradient(90deg,rgba(160,118,58,0),rgba(160,118,58,.55),rgba(160,118,58,0))}
-  .taphint b{font-weight:400;animation:pulse 3.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
-
-  /* the gold the sparks are forming: a faint foil bed so the shapes always read */
-  .ghost{position:absolute;inset:0;z-index:4;pointer-events:none}
-  .ghost span{position:absolute;transform:translate(-50%,-50%);
-    font-weight:300;line-height:1;white-space:nowrap;
-    color:rgba(150,110,34,.30);
-    text-shadow:0 0 18px rgba(243,223,168,.55)}
-  .ghost .gt{font-weight:500;letter-spacing:.44em;color:rgba(150,110,34,.34)}
-  #gYear,#gTop{opacity:0;transition:opacity 1.4s ease .3s}
-  body.open #gYear,body.open #gTop{opacity:1}
-  body.open #gCount{opacity:0;transition:opacity .6s ease}
-
-  .wish{position:absolute;left:50%;transform:translateX(-50%);z-index:6;
-    border:0;background:none;padding:6px 10px;cursor:pointer;
-    font-family:inherit;font-size:clamp(11px,1.24vw,15px);letter-spacing:.02em;
-    color:var(--ink);opacity:0;transition:opacity 1.6s ease .9s, color .4s ease;
-    white-space:nowrap}
-  .wish .e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    font-size:.92em;vertical-align:-.05em}
-  body.open .wish{opacity:.92}
+  .wish{display:inline-block;margin-top:clamp(8px,1.6vh,14px);border:0;background:none;padding:4px 8px;
+    cursor:pointer;font-family:inherit;font-size:inherit;letter-spacing:.02em;color:var(--ink);
+    opacity:.9;transition:color .4s ease}
+  .wish .e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:.9em;vertical-align:-.05em}
   .wish:hover{color:#7E2338}
-  .wish:focus-visible{outline:1px solid rgba(160,118,58,.8);outline-offset:6px;border-radius:2px}
-  body.wished .wish{opacity:.7;cursor:default}
+  .wish:focus-visible{outline:1px solid rgba(160,118,58,.8);outline-offset:5px;border-radius:2px}
+  body.wished .wish{opacity:.62;cursor:default}
 
-  #sparks{position:fixed;inset:0;z-index:6;display:block;pointer-events:none}
+  /* ---------- wax seal ---------- */
+  .sealwrap{position:absolute;right:clamp(-18px,-2.6vw,-10px);bottom:clamp(-20px,-2.8vw,-12px);
+    display:flex;flex-direction:column;align-items:center;z-index:6}
+  .sealbtn{position:relative;width:clamp(52px,10.5vw,72px);aspect-ratio:1;border:0;padding:0;
+    background:none;cursor:pointer;filter:drop-shadow(0 8px 16px rgba(20,2,8,.7))}
+  .sealbtn:focus-visible{outline:2px solid rgba(243,223,168,.8);outline-offset:8px;border-radius:50%}
+  .sealbtn .wax{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 34% 26%, #E2506A 0%, #B32642 34%, #8A1630 66%, #59091C 100%);
+    box-shadow:inset 0 2px 7px rgba(255,214,190,.4), inset 0 -5px 12px rgba(40,2,10,.6),
+      inset 0 0 0 1.5px rgba(243,223,168,.4)}
+  .sealbtn .wax::after{content:"";position:absolute;inset:14%;border-radius:50%;
+    border:1px solid rgba(243,223,168,.35)}
+  .sealbtn b{position:absolute;inset:0;display:grid;place-items:center;
+    font-size:clamp(12px,2.4vw,17px);letter-spacing:.06em;font-weight:600;
+    color:rgba(255,222,208,.92);text-shadow:0 1px 0 rgba(70,6,18,.7)}
+  .sealbtn::before{content:"";position:absolute;inset:-22%;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,190,140,.26), rgba(255,190,140,0) 68%);
+    animation:halo 5.4s ease-in-out infinite;pointer-events:none}
+  @keyframes halo{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.8;transform:scale(1.06)}}
 
   @media (prefers-reduced-motion: reduce){
-    .room::after,.bokeh i,.cardglow,.card::after,.sealbtn::after,.taphint b{animation:none!important}
+    .room::before,.sealbtn::before,.taphint b{animation:none!important}
   }
 </style>
 </head>
 <body>
-<div class="room"><div class="bokeh">
-  <i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i>
-  <i class="k5"></i><i class="k6"></i><i class="k7"></i><i class="k8"></i>
-</div></div>
+<div class="room"></div>
+<div class="velvet"></div>
+<div class="vig"></div>
 <div class="grain"></div>
+<canvas id="sparks"></canvas>
 
-<div class="stage">
-  <div class="cardwrap" id="cardwrap">
-    <div class="cardglow"></div>
-    <div class="card" id="card"><div class="paper-shade"></div></div>
-    <div class="ghost" id="ghost">
-      <div id="gCount"></div>
-      <span id="gTop" class="gt">HAPPY NEW YEAR</span>
-      <span id="gYear">2027</span>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deckle" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.024 0.03" numOctaves="4" seed="11" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+
+<main class="scene">
+  <canvas class="glit" id="gHero" aria-label="Happy New Year"></canvas>
+  <canvas class="glit" id="gYear" aria-label="2027"></canvas>
+
+  <div class="cd">
+    <canvas class="glit" id="gCount" aria-label="Countdown to 2027"></canvas>
     <div class="labels" id="labels"></div>
-    <div class="msg" id="msg">
+  </div>
+
+  <div class="paper" id="paper">
+    <div class="paperbg"></div>
+    <div class="paperinner" id="paperinner">
       <p>Inshallah this year is kind to you.</p>
       <p>Inshallah it gives back what the hard days took, opens the doors you have been standing outside of, and brings you what you have been waiting for.</p>
       <p>The hard part is behind you. The best part is still coming.</p>
       <p>Happy New Year.</p>
+      <button class="wish" id="wish" aria-pressed="false">Make a wish <span class="e">&#10024;</span></button>
     </div>
-    <button class="wish" id="wish" aria-pressed="false">Make a wish <span class="e">\u2728</span></button>
     <div class="sealwrap" id="sealwrap">
       <button class="sealbtn" id="sealbtn" aria-label="Open the New Year card" aria-expanded="false">
-        <i class="half l"></i><i class="half r"></i><b class="yr">2027</b>
+        <i class="wax"></i><b>2027</b>
       </button>
-      <div class="taphint"><b>TAP THE SEAL</b></div>
     </div>
   </div>
-</div>
-
-<canvas id="sparks"></canvas>
+</main>
 
 <script>
 (function(){
   "use strict";
 
-  var TARGET  = new Date(2027, 0, 1, 0, 0, 0, 0);
-  var body    = document.body;
-  var cv      = document.getElementById('sparks');
-  var ctx     = cv.getContext('2d');
-  var cardEl  = document.getElementById('card');
-  var labelEl = document.getElementById('labels');
-  var msgEl   = document.getElementById('msg');
-  var sealEl  = document.getElementById('sealwrap');
-  var wishEl  = document.getElementById('wish');
+  var TARGET = new Date(2027, 0, 1, 0, 0, 0, 0);
+  var body = document.body;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = window.innerWidth, H = window.innerHeight;
 
-  var W=0, H=0, DPR=1, CARD={x:0,y:0,w:0,h:0};
-  var mode = 'countdown';
-  var P = [];        // lettering sparks
-  var A = [];        // drifting sparks in the room
-  var B = [];        // bursts
-  var spriteGlow = null, spriteInk = null;
-  var off = document.createElement('canvas'), octx = off.getContext('2d');
-  var lastKey = '', nextBurst = 0, t0 = performance.now(), lastT = t0;
-  var BUDGET = 3000;
+  var SERIF = '"Cormorant Garamond",Georgia,serif';
+
+  /* ---------- spark canvas (fireworks) ---------- */
+  var cv = document.getElementById('sparks'), ctx = cv.getContext('2d');
+  var spriteGlow = null, spriteSpark = null, B = [];
 
   function makeSprites(){
     function mk(stops){
@@ -257,359 +177,305 @@
       c.fillStyle = g; c.beginPath(); c.arc(16,16,16,0,6.2832); c.fill();
       return s;
     }
-    spriteGlow = mk([[0,'rgba(255,250,226,1)'],[.3,'rgba(255,226,160,.9)'],[.6,'rgba(233,203,132,.4)'],[1,'rgba(233,203,132,0)']]);
-    spriteInk  = mk([[0,'rgba(255,250,232,.98)'],[.16,'rgba(226,192,116,.96)'],[.38,'rgba(146,106,32,.72)'],[1,'rgba(120,86,24,0)']]);
+    spriteGlow  = mk([[0,'rgba(255,250,226,1)'],[.28,'rgba(255,226,160,.92)'],[.6,'rgba(233,203,132,.35)'],[1,'rgba(233,203,132,0)']]);
+    spriteSpark = mk([[0,'rgba(255,252,240,1)'],[.22,'rgba(255,208,196,.95)'],[.55,'rgba(224,69,95,.45)'],[1,'rgba(179,38,66,0)']]);
   }
 
-  function measureCard(){
-    var r = cardEl.getBoundingClientRect();
-    CARD = { x:r.left, y:r.top, w:r.width, h:r.height };
+  /* ---------- glitter ---------- */
+  var tiles = null;
+  function speckleTile(size, count, scale){
+    var t = document.createElement('canvas'); t.width = t.height = size;
+    var c = t.getContext('2d');
+    for (var i=0;i<count;i++){
+      var x = Math.random()*size, y = Math.random()*size;
+      var r = (0.32 + Math.random()*0.85)*scale;
+      var l = Math.random();
+      var col = l > 0.80 ? 'rgba(255,253,242,1)'
+              : l > 0.52 ? 'rgba(247,222,158,1)'
+              : l > 0.2  ? 'rgba(206,158,66,1)'
+                         : 'rgba(146,100,28,1)';
+      c.globalAlpha = 0.5 + Math.random()*0.5;
+      c.fillStyle = col;
+      c.beginPath(); c.arc(x,y,r,0,6.2832); c.fill();
+    }
+    return t;
+  }
+  function ensureTiles(){
+    if (tiles) return;
+    tiles = {
+      fine:   speckleTile(190, 2600, DPR*(window.innerWidth < 620 ? 0.62 : 1)),
+      coarse: speckleTile(240, 1000, DPR*(window.innerWidth < 620 ? 0.9 : 1.4))
+    };
   }
 
-  function resize(){
+  var G = [];   // glitter blocks
+
+  function Glit(id, text, opts){
+    var el = document.getElementById(id);
+    this.el = el; this.ctx = el.getContext('2d');
+    this.text = text; this.o = opts || {};
+    this.mask = document.createElement('canvas');
+    this.mctx = this.mask.getContext('2d');
+    this.base = document.createElement('canvas');
+    this.bctx = this.base.getContext('2d');
+    this.w = 0; this.h = 0; this.fs = 0;
+    this.glints = [];
+    this.phase = Math.random()*6.283;
+    G.push(this);
+  }
+
+  Glit.prototype.fit = function(maxW, maxFs){
+    var probe = this.ctx;
+    var fs = 100;
+    probe.font = (this.o.weight||700) + ' ' + fs + 'px ' + SERIF;
+    var w = probe.measureText(this.text).width;
+    var track = (this.o.track||0)*fs*Math.max(0,this.text.length-1);
+    var scale = maxW / Math.max(1, w + track);
+    var size = Math.min(fs*scale, maxFs || 1e4);
+    return size;
+  };
+
+  Glit.prototype.layout = function(maxW, maxFs){
+    var fs = this.fit(maxW, maxFs);
+    var track = (this.o.track||0)*fs;
+    var lh = this.o.lh || 1.12;
+    var cssW = Math.round(maxW), cssH = Math.round(fs*lh);
+    this.fs = fs; this.track = track; this.w = cssW; this.h = cssH;
+    this.el.style.height = cssH + 'px';
+    this.el.width = Math.round(cssW*DPR);
+    this.el.height = Math.round(cssH*DPR);
+    this.mask.width = this.el.width; this.mask.height = this.el.height;
+    this.base.width = this.el.width; this.base.height = this.el.height;
+    this.buildMask();
+    this.buildBase();
+  };
+
+  Glit.prototype.buildMask = function(){
+    var c = this.mctx, w = this.mask.width, h = this.mask.height;
+    c.setTransform(1,0,0,1,0,0);
+    c.clearRect(0,0,w,h);
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    var fs = this.fs*DPR;
+    c.font = (this.o.weight||700) + ' ' + fs + 'px ' + SERIF;
+    if ('letterSpacing' in c) c.letterSpacing = (this.track*DPR).toFixed(2)+'px';
+    c.fillStyle = '#fff';
+    if (this.o.groups){
+      var parts2 = this.text.split(' ');
+      var cw = w/this.o.groups;
+      for (var gi=0; gi<parts2.length && gi<this.o.groups; gi++){
+        c.fillText(parts2[gi], cw*(gi+0.5), h/2 + (this.o.dy||0)*DPR);
+      }
+    } else {
+      c.fillText(this.text, w/2 + (this.o.dx||0)*DPR, h/2 + (this.o.dy||0)*DPR);
+    }
+    if ('letterSpacing' in c) c.letterSpacing = '0px';
+    this.buildBase();
+  };
+
+  Glit.prototype.buildBase = function(){
+    ensureTiles();
+    var c = this.bctx, w = this.base.width, h = this.base.height;
+    c.setTransform(1,0,0,1,0,0);
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0,0,w,h);
+    var p1 = c.createPattern(tiles.fine, 'repeat');
+    c.fillStyle = p1; c.fillRect(0,0,w,h);
+    c.globalAlpha = .8;
+    var p2 = c.createPattern(tiles.coarse, 'repeat');
+    c.fillStyle = p2; c.fillRect(0,0,w,h);
+    c.globalAlpha = 1;
+    // only keep the specks that fall inside the letterforms
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(this.mask, 0, 0);
+    // tint the specks champagne gold, brighter at the top
+    c.globalCompositeOperation = 'source-atop';
+    var g = c.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,'rgba(255,250,226,1)');
+    g.addColorStop(.30,'rgba(252,226,164,.98)');
+    g.addColorStop(.62,'rgba(224,176,86,.98)');
+    g.addColorStop(1,'rgba(170,118,38,1)');
+    c.fillStyle = g; c.fillRect(0,0,w,h);
+    c.globalCompositeOperation = 'source-over';
+    this.pickGlints();
+  };
+
+  Glit.prototype.pickGlints = function(){
+    var w = this.base.width, h = this.base.height;
+    var d;
+    try { d = this.bctx.getImageData(0,0,w,h).data; } catch(e){ this.glints = []; return; }
+    var pts = [];
+    for (var y=0;y<h;y+=4){
+      for (var x=0;x<w;x+=4){
+        if (d[(y*w+x)*4+3] > 90) pts.push(x,y);
+      }
+    }
+    var n = pts.length/2;
+    var want = Math.min(reduced ? 90 : 260, n);
+    this.glints = [];
+    for (var i=0;i<want;i++){
+      var k = (Math.random()*n)|0;
+      this.glints.push({ x:pts[k*2], y:pts[k*2+1],
+        ph: Math.random()*6.283, sp: 0.5 + Math.random()*1.7,
+        s: (1.2 + Math.random()*1.8)*DPR });
+    }
+  };
+
+  Glit.prototype.draw = function(t){
+    var c = this.ctx, w = this.base.width, h = this.base.height;
+    c.setTransform(1,0,0,1,0,0);
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0,0,w,h);
+    c.drawImage(this.base, 0, 0);
+
+    // a light travelling across the gold
+    var band = w*0.30;
+    var sx = -band + ((t*0.000052 + this.phase) % 1.55) * (w + band*2);
+    var g = c.createLinearGradient(sx-band, 0, sx+band, h*0.55);
+    g.addColorStop(0,'rgba(255,253,244,0)');
+    g.addColorStop(.40,'rgba(255,250,226,.22)');
+    g.addColorStop(.50,'rgba(255,255,252,.86)');
+    g.addColorStop(.60,'rgba(255,250,226,.22)');
+    g.addColorStop(1,'rgba(255,253,244,0)');
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = g;
+    c.fillRect(0,0,w,h);
+    c.globalCompositeOperation = 'source-over';
+
+    // specks catching the light
+    c.globalCompositeOperation = 'lighter';
+    for (var i=0;i<this.glints.length;i++){
+      var p = this.glints[i];
+      var tw = Math.pow(0.5+0.5*Math.sin(t*0.0022*p.sp + p.ph), 3);
+      if (tw < 0.05) continue;
+      var s = p.s*3.2*(0.55 + tw*0.9);
+      c.globalAlpha = tw*0.75;
+      c.drawImage(spriteGlow, p.x-s/2, p.y-s/2, s, s);
+    }
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+  };
+
+  var gHero, gYear, gCount;
+
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function parts(){
+    var secs = Math.max(0, Math.floor((TARGET.getTime()-Date.now())/1000));
+    return [pad(Math.floor(secs/86400)), pad(Math.floor((secs%86400)/3600)),
+            pad(Math.floor((secs%3600)/60)), pad(secs%60)];
+  }
+
+  function layout(){
     W = window.innerWidth; H = window.innerHeight;
     DPR = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.floor(W*DPR); cv.height = Math.floor(H*DPR);
     cv.style.width = W+'px'; cv.style.height = H+'px';
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.clearRect(0,0,W,H);
-    measureCard();
-    BUDGET = W < 620 ? 1700 : (W < 1100 ? 2100 : 2600);
-    if (reduced) BUDGET = Math.round(BUDGET*0.55);
-    seedAmbient();
-    if (P.length !== BUDGET) seedParticles();
-    if (mode === 'countdown') buildCountdown(true); else buildOpen(true);
-    layoutDom();
-  }
 
-  /* ---------- layout of the type inside the card ---------- */
-  function geo(){
-    var w = CARD.w, h = CARD.h;
-    var fsCount = Math.min(w*0.135, h*0.115);
-    var step = fsCount*1.30;
-    var cy = CARD.y + h*0.435;
-    var cols = [];
-    for (var i=0;i<4;i++) cols.push(CARD.x + w*0.5 + (i-1.5)*step);
-    var fsYear = Math.min(w*0.34, h*0.26);
-    return {
-      countFs: fsCount, countY: cy, cols: cols,
-      topFs: Math.min(w*0.052, h*0.030), topY: CARD.y + h*0.135,
-      yearFs: fsYear, yearY: CARD.y + h*0.44
-    };
-  }
+    var heroW = Math.min(W*0.94, 1180) - 8;
+    var heroFs = Math.min(W*0.115, H*0.145);
+    gHero.layout(heroW, heroFs);
 
-  function layoutDom(){
-    var g = geo();
-    // foil bed under the sparks
-    var gc = document.getElementById('gCount');
-    gc.innerHTML = '';
-    for (var i2=0;i2<4;i2++){
-      var d = document.createElement('span');
-      d.id = 'c'+i2;
-      d.style.left = (g.cols[i2]-CARD.x)+'px';
-      d.style.top  = (g.countY-CARD.y)+'px';
-      d.style.fontSize = g.countFs+'px';
-      gc.appendChild(d);
-    }
-    var gy = document.getElementById('gYear');
-    gy.style.left = (CARD.w*0.5)+'px'; gy.style.top = (g.yearY-CARD.y)+'px';
-    gy.style.fontSize = g.yearFs+'px';
-    var gt = document.getElementById('gTop');
-    gt.style.left = (CARD.w*0.5)+'px'; gt.style.top = (g.topY-CARD.y)+'px';
-    gt.style.fontSize = g.topFs+'px';
-    // countdown labels
-    labelEl.innerHTML = '';
-    var names = ['Days','Hours','Minutes','Seconds'];
-    for (var i=0;i<4;i++){
-      var el = document.createElement('span');
-      el.textContent = names[i];
-      el.style.left = (g.cols[i] - CARD.x) + 'px';
-      el.style.top  = ((g.countY + g.countFs*0.62) - CARD.y) + 'px';
-      labelEl.appendChild(el);
-    }
-    // message sits low on the card
-    msgEl.style.top = (CARD.h*0.60) + 'px';
-    // seal sits below the countdown
-    sealEl.style.top = (CARD.h*0.755) + 'px';
-    // the wish line sits under her message
-    wishEl.style.top = (CARD.h*0.845) + 'px';
-  }
+    var yearW = Math.min(W*0.64, 760) - 6;
+    var yearFs = Math.min(W*0.20, H*0.205);
+    gYear.layout(yearW, yearFs);
 
-  /* ---------- text sampling ---------- */
-  function sample(draw){
-    var bw = Math.ceil(CARD.w), bh = Math.ceil(CARD.h);
-    if (off.width !== bw || off.height !== bh){ off.width = bw; off.height = bh; }
-    octx.setTransform(1,0,0,1,0,0);
-    octx.clearRect(0,0,bw,bh);
-    octx.fillStyle = '#fff';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    draw(octx);
-    var d = octx.getImageData(0,0,bw,bh).data;
-    var pts = [];
-    for (var y=0;y<bh;y+=2){
-      for (var x=0;x<bw;x+=2){
-        if (d[(y*bw+x)*4+3] > 130) pts.push(CARD.x + x, CARD.y + y);
-      }
-    }
-    return pts;
-  }
+    var cdW = Math.min(W*0.78, 700) - 6;
+    var cdFs = Math.min(W*0.135, H*0.115);
+    gCount.layout(cdW, cdFs);
+    gCount.buildMask();
 
-  function targetsCountdown(){
-    var g = geo();
-    var secs = Math.max(0, Math.floor((TARGET.getTime()-Date.now())/1000));
-    var d = Math.floor(secs/86400), h = Math.floor((secs%86400)/3600),
-        m = Math.floor((secs%3600)/60), s = secs%60;
-    function pad(n){ return n<10?'0'+n:''+n; }
-    var vals = [pad(d),pad(h),pad(m),pad(s)];
-    for (var vi=0;vi<4;vi++){ var el2=document.getElementById('c'+vi); if (el2) el2.textContent = vals[vi]; }
-    return sample(function(c){
-      c.font = '300 ' + g.countFs + 'px "Cormorant Garamond",Georgia,serif';
-      for (var i=0;i<4;i++) c.fillText(vals[i], g.cols[i]-CARD.x, g.countY-CARD.y);
-    });
-  }
-
-  function targetsOpen(){
-    var g = geo();
-    return sample(function(c){
-      c.font = '300 ' + g.yearFs + 'px "Cormorant Garamond",Georgia,serif';
-      c.fillText('2027', CARD.w*0.5, g.yearY-CARD.y);
-      var fs = g.topFs;
-      c.font = '500 ' + fs + 'px "Cormorant Garamond",Georgia,serif';
-      if ('letterSpacing' in c) c.letterSpacing = (fs*0.44).toFixed(1)+'px';
-      c.fillText('HAPPY NEW YEAR', CARD.w*0.5 + fs*0.22, g.topY-CARD.y);
-      if ('letterSpacing' in c) c.letterSpacing = '0px';
-    });
-  }
-
-  /* ---------- particles ---------- */
-  function seedParticles(){
-    P = [];
-    for (var i=0;i<BUDGET;i++){
-      P.push({
-        x: CARD.x + Math.random()*CARD.w,
-        y: CARD.y + Math.random()*CARD.h,
-        hx: CARD.x + CARD.w*0.5, hy: CARD.y + CARD.h*0.45,
-        vx:0, vy:0,
-        amp: 0.5 + Math.random()*1.9,
-        sp:  0.25 + Math.random()*0.9,
-        ph:  Math.random()*6.283,
-        size: 0.85 + Math.random()*1.5,
-        a: 0.55 + Math.random()*0.45
+    var lb = document.getElementById('labels');
+    if (!lb.children.length){
+      ['Days','Hours','Minutes','Seconds'].forEach(function(txt){
+        var s = document.createElement('span'); s.textContent = txt; lb.appendChild(s);
       });
     }
   }
 
-  function seedAmbient(){
-    A = [];
-    var n = W < 620 ? 46 : 78;
-    if (reduced) n = Math.round(n*0.5);
+  /* ---------- fireworks ---------- */
+  function burst(x, y, power, warm){
+    var n = reduced ? 18 : 46;
+    var gold = ['#FFE9B0','#F3DE9E','#FFF6D8','#E8C87A'];
+    var red  = ['#E0455F','#B32642','#FF8FA0','#D6465E'];
+    var set  = warm ? gold : red;
+    var base = set[(Math.random()*set.length)|0];
     for (var i=0;i<n;i++){
-      A.push({
-        x: Math.random()*W, y: Math.random()*H,
-        vx: (Math.random()-0.5)*0.12, vy: -0.05 - Math.random()*0.16,
-        s: 1.4 + Math.random()*2.6,
-        ph: Math.random()*6.283,
-        sp: 0.3 + Math.random()*0.8
-      });
+      var a = (i/n)*6.2832 + Math.random()*0.16;
+      var sp = power*(0.55 + Math.random()*0.75);
+      B.push({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+        life:1, decay:0.0055 + Math.random()*0.006,
+        col: Math.random()<0.35 ? set[(Math.random()*set.length)|0] : base,
+        w: 1.0 + Math.random()*1.4, red: !warm });
     }
   }
 
-  function assign(pts, scatter){
-    var n = pts.length/2;
-    var idx = new Array(n);
-    for (var i=0;i<n;i++) idx[i]=i;
-    for (var j=n-1;j>0;j--){ var k=(Math.random()*(j+1))|0, t=idx[j]; idx[j]=idx[k]; idx[k]=t; }
-    for (var p=0;p<P.length;p++){
-      var q = P[p];
-      if (p < n){
-        var t2 = idx[p]*2;
-        q.hx = pts[t2]; q.hy = pts[t2+1];
-        if (scatter){ q.x = q.hx + (Math.random()-0.5)*CARD.w*0.7; q.y = q.hy + (Math.random()-0.5)*CARD.h*0.7; }
-      } else {
-        q.hx = CARD.x + (Math.random()<0.5 ? -CARD.w*0.5 : CARD.w*1.5);
-        q.hy = CARD.y + Math.random()*CARD.h;
-      }
-    }
-  }
-
-  function buildCountdown(instant){ assign(targetsCountdown(), !!instant); }
-  function buildOpen(instant){ assign(targetsOpen(), !!instant); }
-
-  /* ---------- bursts, in the air around the card ---------- */
-  function burst(x,y,power){
-    var n = reduced ? 24 : 58;
-    var cols = ['#FFE9B0','#F3DE9E','#F2A9B4','#FFF6D8','#D98A9E'];
-    var base = cols[(Math.random()*cols.length)|0];
-    for (var i=0;i<n;i++){
-      var a = (i/n)*6.2832 + Math.random()*0.12;
-      var sp = power*(0.6+Math.random()*0.6);
-      B.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
-        life:1, decay:0.006+Math.random()*0.006,
-        col: Math.random()<0.3 ? cols[(Math.random()*cols.length)|0] : base,
-        w: 1.1+Math.random()*1.3});
-    }
-  }
-  function riseFrom(x,y){
-    var n = reduced ? 10 : 26;
-    for (var i=0;i<n;i++){
-      B.push({
-        x: x + (Math.random()-0.5)*110,
-        y: y + (Math.random()-0.5)*8,
-        vx: (Math.random()-0.5)*0.9,
-        vy: -1.4 - Math.random()*2.2,
-        life: 1, decay: 0.0045 + Math.random()*0.004,
-        col: '#C8912F', w: 1.0 + Math.random()*1.1, ink: true
-      });
-    }
-  }
-
-  function burstSpot(){
-    var pad = 60, x = 0, y = 0, ok = false;
-    for (var t=0;t<24;t++){
-      x = W*(0.04+Math.random()*0.92);
-      y = H*(0.04+Math.random()*0.60);
-      if (x > CARD.x-pad && x < CARD.x+CARD.w+pad && y > CARD.y-pad && y < CARD.y+CARD.h+pad) continue;
-      ok = true; break;
-    }
-    if (!ok){ x = W*0.5; y = Math.max(24, CARD.y*0.45); }
+  function bloomSpot(){
+    var x = W*(0.10 + Math.random()*0.80);
+    var y = H*(0.10 + Math.random()*0.42);
     return [x,y];
   }
 
+  var nextBloom = 0;
+
   /* ---------- loop ---------- */
+  var t0 = performance.now(), lastT = t0;
   function frame(now){
     requestAnimationFrame(frame);
     var t = now - t0;
-    var dt = Math.min(48, now-lastT)/16.7; lastT = now;
+    var dt = Math.min(48, now - lastT)/16.7; lastT = now;
 
+    // fade the firework layer
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.globalAlpha = Math.min(1, 0.5*dt);
+    ctx.globalAlpha = Math.min(1, 0.42*dt);
     ctx.fillStyle = '#000';
     ctx.fillRect(0,0,W,H);
     ctx.globalAlpha = 1;
 
-    // drifting sparks in the room
-    ctx.globalCompositeOperation = 'lighter';
-    for (var i=0;i<A.length;i++){
-      var a = A[i];
-      a.x += a.vx*dt + Math.sin(t*0.0009*a.sp + a.ph)*0.25;
-      a.y += a.vy*dt;
-      if (a.y < -20){ a.y = H+20; a.x = Math.random()*W; }
-      if (a.x < -20) a.x = W+20; else if (a.x > W+20) a.x = -20;
-      var al = 0.25 + 0.6*(0.5+0.5*Math.sin(t*0.0016*a.sp + a.ph*2));
-      var s = a.s*3.4;
-      ctx.globalAlpha = al*0.55;
-      ctx.drawImage(spriteGlow, a.x-s/2, a.y-s/2, s, s);
+    if (!reduced && now > nextBloom){
+      var s = bloomSpot();
+      burst(s[0], s[1], (W < 620 ? 1.9 : 2.9)*(0.8 + Math.random()*0.6), Math.random() < 0.55);
+      if (Math.random() < 0.35){ var s2 = bloomSpot(); burst(s2[0], s2[1], 2.1, Math.random()<0.5); }
+      nextBloom = now + 900 + Math.random()*1100;
     }
 
-    // lettering sparks on the paper
-    ctx.globalCompositeOperation = 'source-over';
-    var gx = Math.sin(t*0.00019)*5, gy = Math.cos(t*0.00016)*4;
-    var sweepX = CARD.x - CARD.w*0.3 + ((t*0.000115) % 1.6) * CARD.w;
-    var sweepW = CARD.w*0.22;
-    for (var p2=0;p2<P.length;p2++){
-      var p = P[p2];
-      var tx = p.hx + gx + Math.sin(t*0.0012*p.sp + p.ph)*p.amp;
-      var ty = p.hy + gy + Math.cos(t*0.001*p.sp + p.ph*1.7)*p.amp;
-      p.vx += (tx-p.x)*0.055; p.vy += (ty-p.y)*0.055;
-      p.vx *= 0.90; p.vy *= 0.90;
-      p.x += p.vx*dt; p.y += p.vy*dt;
-      var shim = 0.5 + 0.5*Math.sin(t*0.0021*p.sp*2 + p.ph*3);
-      // a light travelling across the gold
-      var band = Math.abs(p.x - sweepX);
-      var lit = band < sweepW ? (1 - band/sweepW) : 0;
-      var sz = p.size*(0.9+0.35*shim)*(1.85 + 0.8*lit*lit);
-      ctx.globalAlpha = Math.min(1, (0.45 + 0.55*shim) * p.a * (1 + 0.7*lit*lit));
-      ctx.drawImage(spriteInk, p.x-sz/2, p.y-sz/2, sz, sz);
-    }
-
-    // bursts
-    if (mode === 'open' && !reduced && now > nextBurst){
-      var spot = burstSpot();
-      burst(spot[0], spot[1], (W<620?2.2:3.1)*(0.8+Math.random()*0.5));
-      if (Math.random()<0.4){ var s2 = burstSpot(); burst(s2[0], s2[1], 2.2); }
-      nextBurst = now + 950 + Math.random()*900;
-    }
     if (B.length){
+      ctx.globalCompositeOperation = 'lighter';
       for (var k=B.length-1;k>=0;k--){
         var b = B[k];
         b.x += b.vx*dt; b.y += b.vy*dt;
-        if (b.ink){ b.vy += 0.006*dt; b.vx *= 0.995; }
-        else { b.vy += 0.035*dt; b.vx *= 0.988; b.vy *= 0.988; }
+        b.vy += 0.030*dt; b.vx *= 0.988; b.vy *= 0.988;
         b.life -= b.decay*dt;
-        if (b.life <= 0 || b.y > H+40 || b.y < -60){ B.splice(k,1); continue; }
+        if (b.life <= 0 || b.y > H+50 || b.x < -60 || b.x > W+60){ B.splice(k,1); continue; }
         var f = Math.max(0,b.life);
-        var bs = b.w*(0.6+f*0.9)*3.3;
-        if (b.ink){
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.globalAlpha = f*0.9;
-          ctx.drawImage(spriteInk, b.x-bs/2, b.y-bs/2, bs, bs);
-        } else {
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = f*0.85;
-          ctx.drawImage(spriteGlow, b.x-bs/2, b.y-bs/2, bs, bs);
-        }
+        var bs = b.w*(0.55+f*0.95)*3.6;
+        ctx.globalAlpha = f*0.9;
+        ctx.drawImage(b.red ? spriteSpark : spriteGlow, b.x-bs/2, b.y-bs/2, bs, bs);
       }
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
     }
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
-  }
 
-  /* ---------- open ---------- */
-  function open(instant){
-    if (mode === 'open') return;
-    mode = 'open';
-    body.classList.add('cracked');
-    setTimeout(function(){ body.classList.add('open'); }, instant ? 0 : 460);
-    buildOpen(true);
-    var btn = document.getElementById('sealbtn');
-    btn.setAttribute('aria-expanded','true');
-    btn.setAttribute('aria-label','New Year card opened');
-    if (!instant){ var s = burstSpot(); burst(s[0], s[1], 3.4); }
-    setTimeout(function(){ sealEl.style.display='none'; }, instant ? 0 : 800);
+    for (var i=0;i<G.length;i++) G[i].draw(t);
   }
-
-  function tick(){
-    if (mode !== 'countdown') return;
-    var now = Date.now();
-    if (now >= TARGET.getTime()){ open(true); return; }
-    var s = Math.floor((TARGET.getTime()-now)/1000);
-    var key = [Math.floor(s/86400),Math.floor((s%86400)/3600),Math.floor((s%3600)/60),s%60].join(':');
-    if (key !== lastKey){ lastKey = key; buildCountdown(false); }
-  }
-
-  /* ---------- wiring ---------- */
-  var btn = document.getElementById('sealbtn');
-  function activate(e){
-    if (e && e.type === 'keydown' && !(e.key==='Enter'||e.key===' '||e.key==='Spacebar')) return;
-    if (e) e.preventDefault();
-    open(false);
-  }
-  btn.addEventListener('click', activate);
-  btn.addEventListener('keydown', activate);
-  window.addEventListener('resize', function(){ resize(); }, {passive:true});
-  window.addEventListener('orientationchange', function(){ setTimeout(resize, 260); });
-
-  makeSprites();
-  resize();
-  seedParticles();
-  if (Date.now() >= TARGET.getTime()){
-    open(true);
-  } else {
-    lastKey = '';
-    buildCountdown(true);
-    setInterval(tick, 1000);
-  }
-  requestAnimationFrame(frame);
 
   /* ---------- the wish ---------- */
+  var wishEl = document.getElementById('wish');
   var WISH_KEY = 'ny2027-wish';
-  function wishMade(){ try { return localStorage.getItem(WISH_KEY) === '1'; } catch(e){ return false; } }
   function markWished(){
     body.classList.add('wished');
-    wishEl.innerHTML = 'Wish made <span class="e">\u2728</span>';
+    wishEl.innerHTML = 'Wish made <span class="e">&#10024;</span>';
     wishEl.setAttribute('aria-pressed','true');
+  }
+  function riseFrom(x,y){
+    var n = reduced ? 8 : 22;
+    for (var i=0;i<n;i++){
+      B.push({ x:x + (Math.random()-0.5)*90, y:y + (Math.random()-0.5)*8,
+        vx:(Math.random()-0.5)*0.8, vy:-1.2 - Math.random()*2.0,
+        life:1, decay:0.0045 + Math.random()*0.004, col:'#F3DFA8',
+        w:0.9 + Math.random()*1.1, red:false });
+    }
   }
   wishEl.addEventListener('click', function(e){
     e.stopPropagation();
@@ -619,7 +485,50 @@
     var r = wishEl.getBoundingClientRect();
     riseFrom(r.left + r.width/2, r.top + r.height/2);
   });
-  if (wishMade()) markWished();
+  try { if (localStorage.getItem(WISH_KEY) === '1') markWished(); } catch(e){}
+
+  /* ---------- opening ---------- */
+  var sealBtn = document.getElementById('sealbtn');
+  function open(instant){
+    if (!reduced){
+      var s = bloomSpot(); burst(s[0], s[1], 3.6, false);
+      setTimeout(function(){ var s2 = bloomSpot(); burst(s2[0], s2[1], 2.8, true); }, 280);
+      setTimeout(function(){ var s3 = bloomSpot(); burst(s3[0], s3[1], 2.4, false); }, 620);
+    }
+  }
+  sealBtn.addEventListener('click', function(e){ e.preventDefault(); open(false); });
+
+  /* ---------- countdown ticking ---------- */
+  var lastKey = '';
+  function tick(){
+    if (Date.now() >= TARGET.getTime()){
+      var v = ['00','00','00','00'];
+      if (gCount.text !== v.join(' ')){ gCount.text = v.join(' '); gCount.buildMask(); }
+      return;
+    }
+    var v2 = parts();
+    var key = v2.join(' ');
+    if (key !== lastKey){
+      lastKey = key;
+      gCount.text = key;
+      gCount.buildMask();
+    }
+  }
+
+  /* ---------- start ---------- */
+  makeSprites();
+  gHero  = new Glit('gHero',  'HAPPY NEW YEAR', { weight:700, track:0.015, lh:1.16 });
+  gYear  = new Glit('gYear',  '2027',           { weight:700, track:0.02,  lh:1.06 });
+  gCount = new Glit('gCount', parts().join(' '), { weight:600, track:0.02, lh:1.12, groups:4 });
+  layout();
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ layout(); tick(); });
+  }
+  window.addEventListener('resize', function(){ layout(); }, {passive:true});
+  window.addEventListener('orientationchange', function(){ setTimeout(layout, 260); });
+  tick();
+  setInterval(tick, 1000);
+  requestAnimationFrame(frame);
 
   window.nyOpen = function(){ open(false); };
   window.nyDawn = function(){ open(true); };
