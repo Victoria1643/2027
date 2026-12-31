@@ -242,7 +242,7 @@
       return s;
     }
     spriteGlow = mk([[0,'rgba(255,250,226,1)'],[.3,'rgba(255,226,160,.9)'],[.6,'rgba(233,203,132,.4)'],[1,'rgba(233,203,132,0)']]);
-    spriteInk  = mk([[0,'rgba(255,252,236,1)'],[.20,'rgba(243,223,168,.98)'],[.45,'rgba(201,162,74,.62)'],[1,'rgba(160,118,38,0)']]);
+    spriteInk  = mk([[0,'rgba(255,250,232,.98)'],[.16,'rgba(226,192,116,.96)'],[.38,'rgba(146,106,32,.72)'],[1,'rgba(120,86,24,0)']]);
   }
 
   function measureCard(){
@@ -258,7 +258,7 @@
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.clearRect(0,0,W,H);
     measureCard();
-    BUDGET = W < 620 ? 2100 : (W < 1100 ? 2600 : 3200);
+    BUDGET = W < 620 ? 1700 : (W < 1100 ? 2100 : 2600);
     if (reduced) BUDGET = Math.round(BUDGET*0.55);
     seedAmbient();
     if (P.length !== BUDGET) seedParticles();
@@ -484,8 +484,8 @@
       // a light travelling across the gold
       var band = Math.abs(p.x - sweepX);
       var lit = band < sweepW ? (1 - band/sweepW) : 0;
-      var sz = p.size*(0.9+0.35*shim)*(3.1 + 1.5*lit*lit);
-      ctx.globalAlpha = Math.min(1, (0.42 + 0.58*shim) * p.a * (1 + 1.15*lit*lit));
+      var sz = p.size*(0.9+0.35*shim)*(1.85 + 0.8*lit*lit);
+      ctx.globalAlpha = Math.min(1, (0.45 + 0.55*shim) * p.a * (1 + 0.7*lit*lit));
       ctx.drawImage(spriteInk, p.x-sz/2, p.y-sz/2, sz, sz);
     }
 
