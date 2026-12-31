@@ -610,6 +610,9 @@
     setTimeout(function(){ dawn(); }, reduced ? 0 : 120);
   }
 
+  window.nyOpen = function(){ open(false); };
+  window.nyDawn = function(){ open(true); dawn(); };
+
   tick();
   setInterval(tick, 1000);
 })();
