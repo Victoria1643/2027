@@ -54,11 +54,11 @@
   @keyframes drift3{to{transform:translate3d(4vmax,-6vmax,0) scale(1.1)}}
   /* warm flood at midnight */
   .warm{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
-    transition:opacity 7s ease;mix-blend-mode:overlay;
+    transition:opacity 7s ease;mix-blend-mode:screen;
     background:
-      radial-gradient(56% 50% at 50% 46%, rgba(255,190,120,.70), rgba(255,150,90,0) 74%),
-      radial-gradient(74% 66% at 12% 86%, rgba(240,96,120,.52), rgba(240,96,120,0) 78%),
-      radial-gradient(66% 58% at 90% 8%, rgba(255,214,150,.55), rgba(255,214,150,0) 76%)}
+      radial-gradient(60% 54% at 50% 44%, rgba(255,168,96,.46), rgba(255,150,90,0) 74%),
+      radial-gradient(72% 64% at 12% 86%, rgba(226,84,104,.34), rgba(226,84,104,0) 78%),
+      radial-gradient(66% 58% at 88% 10%, rgba(255,204,132,.40), rgba(255,204,132,0) 76%)}
   body.dawn .warm{opacity:1}
   .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
@@ -457,7 +457,7 @@
   function burst(){
     var cx = (0.16 + Math.random()*0.68) * innerWidth;
     var cy = (0.10 + Math.random()*0.42) * innerHeight;
-    var n = innerWidth < 620 ? 44 : 74;
+    var n = innerWidth < 620 ? 58 : 92;
     var col = COLS[(Math.random()*COLS.length)|0];
     var power = (innerWidth < 620 ? 2.1 : 3.0) * (0.8 + Math.random()*0.5);
     for (var i=0;i<n;i++){
@@ -467,7 +467,7 @@
         x:cx, y:cy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
         life:1, decay:0.006 + Math.random()*0.006,
         col: Math.random() < .22 ? COLS[(Math.random()*COLS.length)|0] : col,
-        w: 1 + Math.random()*1.2
+        w: 1.9 + Math.random()*1.7
       });
     }
   }
@@ -483,7 +483,7 @@
     if (ts > nextBurst){
       burst();
       if (Math.random() < .35) setTimeout(burst, 220);
-      nextBurst = ts + 900 + Math.random()*900;
+      nextBurst = ts + 620 + Math.random()*680;
     }
 
     for (var i=parts.length-1;i>=0;i--){
@@ -493,12 +493,13 @@
       p.life -= p.decay*dt;
       if (p.life <= 0 || p.y > innerHeight + 40){ parts.splice(i,1); continue; }
       ctx.globalAlpha = Math.max(0, p.life) * 0.95;
+      ctx.shadowBlur = 9 * dpr; ctx.shadowColor = p.col;
       ctx.fillStyle = p.col;
       ctx.beginPath();
       ctx.arc(p.x*dpr, p.y*dpr, p.w*dpr*(0.6+p.life*0.6), 0, 6.2832);
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
     ctx.globalCompositeOperation = 'source-over';
   }
 
