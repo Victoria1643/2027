@@ -109,6 +109,11 @@
     animation:halo 5.4s ease-in-out infinite;pointer-events:none}
   @keyframes halo{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.8;transform:scale(1.06)}}
 
+  @media (max-height: 900px){
+    .paper{width:min(88vw,440px)}
+    .paperinner{font-size:clamp(11px,2.1vw,13.6px);padding:clamp(14px,3vw,22px) clamp(14px,3.4vw,26px) clamp(26px,5vw,34px)}
+  }
+
   @media (prefers-reduced-motion: reduce){
     .room::before,.sealbtn::before,.taphint b{animation:none!important}
   }
@@ -373,16 +378,17 @@
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.clearRect(0,0,W,H);
 
+    var short = H < 900;
     var heroW = Math.min(W*0.94, 1180) - 8;
-    var heroFs = Math.min(W*0.115, H*0.145);
+    var heroFs = Math.min(W*0.115, H*(short ? 0.125 : 0.145));
     gHero.layout(heroW, heroFs);
 
     var yearW = Math.min(W*0.64, 760) - 6;
-    var yearFs = Math.min(W*0.20, H*0.205);
+    var yearFs = Math.min(W*0.20, H*(short ? 0.175 : 0.205));
     gYear.layout(yearW, yearFs);
 
-    var cdW = Math.min(W*0.78, 700) - 6;
-    var cdFs = Math.min(W*0.135, H*0.115);
+    var cdW = Math.min(W*0.74, 640) - 6;
+    var cdFs = Math.min(W*0.135, H*(short ? 0.105 : 0.12));
     gCount.layout(cdW, cdFs);
     gCount.buildMask();
 
