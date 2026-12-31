@@ -158,6 +158,17 @@
   .taphint b{font-weight:400;animation:pulse 3.6s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
 
+  /* the gold the sparks are forming: a faint foil bed so the shapes always read */
+  .ghost{position:absolute;inset:0;z-index:4;pointer-events:none}
+  .ghost span{position:absolute;transform:translate(-50%,-50%);
+    font-weight:300;line-height:1;white-space:nowrap;
+    color:rgba(150,110,34,.30);
+    text-shadow:0 0 18px rgba(243,223,168,.55)}
+  .ghost .gt{font-weight:500;letter-spacing:.44em;color:rgba(150,110,34,.34)}
+  #gYear,#gTop{opacity:0;transition:opacity 1.4s ease .3s}
+  body.open #gYear,body.open #gTop{opacity:1}
+  body.open #gCount{opacity:0;transition:opacity .6s ease}
+
   .wish{position:absolute;left:50%;transform:translateX(-50%);z-index:6;
     border:0;background:none;padding:6px 10px;cursor:pointer;
     font-family:inherit;font-size:clamp(11px,1.24vw,15px);letter-spacing:.02em;
@@ -188,6 +199,11 @@
   <div class="cardwrap" id="cardwrap">
     <div class="cardglow"></div>
     <div class="card" id="card"><div class="paper-shade"></div></div>
+    <div class="ghost" id="ghost">
+      <div id="gCount"></div>
+      <span id="gTop" class="gt">HAPPY NEW YEAR</span>
+      <span id="gYear">2027</span>
+    </div>
     <div class="labels" id="labels"></div>
     <div class="msg" id="msg">
       <p>Inshallah this year is kind to you.</p>
@@ -284,6 +300,23 @@
 
   function layoutDom(){
     var g = geo();
+    // foil bed under the sparks
+    var gc = document.getElementById('gCount');
+    gc.innerHTML = '';
+    for (var i2=0;i2<4;i2++){
+      var d = document.createElement('span');
+      d.id = 'c'+i2;
+      d.style.left = (g.cols[i2]-CARD.x)+'px';
+      d.style.top  = (g.countY-CARD.y)+'px';
+      d.style.fontSize = g.countFs+'px';
+      gc.appendChild(d);
+    }
+    var gy = document.getElementById('gYear');
+    gy.style.left = (CARD.w*0.5)+'px'; gy.style.top = (g.yearY-CARD.y)+'px';
+    gy.style.fontSize = g.yearFs+'px';
+    var gt = document.getElementById('gTop');
+    gt.style.left = (CARD.w*0.5)+'px'; gt.style.top = (g.topY-CARD.y)+'px';
+    gt.style.fontSize = g.topFs+'px';
     // countdown labels
     labelEl.innerHTML = '';
     var names = ['Days','Hours','Minutes','Seconds'];
@@ -329,6 +362,7 @@
         m = Math.floor((secs%3600)/60), s = secs%60;
     function pad(n){ return n<10?'0'+n:''+n; }
     var vals = [pad(d),pad(h),pad(m),pad(s)];
+    for (var vi=0;vi<4;vi++){ var el2=document.getElementById('c'+vi); if (el2) el2.textContent = vals[vi]; }
     return sample(function(c){
       c.font = '300 ' + g.countFs + 'px "Cormorant Garamond",Georgia,serif';
       for (var i=0;i<4;i++) c.fillText(vals[i], g.cols[i]-CARD.x, g.countY-CARD.y);
