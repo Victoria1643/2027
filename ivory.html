@@ -127,7 +127,7 @@
     opacity:0;transform:translateY(10px);transition:opacity 1.5s ease .45s, transform 1.6s ease .45s;
     pointer-events:none}
   body.open .inside{opacity:1;transform:translateY(0);pointer-events:auto}
-  .roadwrap{position:relative;width:100%;height:clamp(232px,54vw,290px)}
+  .roadwrap{position:relative;width:100%;height:clamp(258px,62vw,318px)}
   #roadcv,#gCount{position:absolute;inset:0;display:block;pointer-events:none}
   .labels{position:absolute;inset:0;pointer-events:none}
   .labels span{position:absolute;transform:translate(-50%,0);white-space:nowrap;
@@ -206,7 +206,7 @@
         <p>The hard part is behind you. The best part is still coming.</p>
         <p>Happy New Year.</p>
       </div>
-      <button class="wish" id="wish" aria-pressed="false">Make a wish <span class="e">&#10024;</span></button>
+      <button class="wish" id="wish" aria-pressed="false">Make a wish</button>
     </div>
   </div>
 </main>
@@ -447,7 +447,7 @@
     var secs = Math.max(0, (TARGET.getTime() - Date.now())/1000);
     return Math.max(0, Math.min(1, 1 - secs/86400));
   }
-  function drawRoad(lit){
+  function drawRoad(lit, stopU){
     var g = roadBox(), rc = document.getElementById('roadcv'), c = rc.getContext('2d');
     rc.width = Math.round(g.w*DPR); rc.height = Math.round(g.h*DPR);
     rc.style.width = g.w+'px'; rc.style.height = g.h+'px';
@@ -464,15 +464,16 @@
     }
     path(0,1);
     c.strokeStyle = 'rgba(150,110,48,.46)'; c.lineWidth = 1.25; c.stroke();
-    if (lit > 0.002){
-      path(0,lit);
+    var stop = Math.max(0.02, Math.min(lit, (stopU == null ? 1 : stopU)));
+    if (stop > 0.002){
+      path(0,stop);
       c.strokeStyle = 'rgba(198,152,70,.95)'; c.lineWidth = 3.4;
       c.shadowColor = 'rgba(246,206,126,.95)'; c.shadowBlur = 11;
       c.stroke(); c.shadowBlur = 0;
-      path(0,lit);
+      path(0,stop);
       c.strokeStyle = 'rgba(255,238,196,.85)'; c.lineWidth = 1.1;
       c.stroke();
-      var e = roadXY(lit, g);
+      var e = roadXY(stop, g);
       var rg = c.createRadialGradient(e[0], e[1], 0, e[0], e[1], 11);
       rg.addColorStop(0,'rgba(255,250,226,.95)');
       rg.addColorStop(.35,'rgba(246,206,126,.55)');
@@ -488,13 +489,13 @@
     var g = roadBox();
     gCount.setCanvas(g.w, g.h);
     var lit = roadLit();
-    var gap = 0.235;
+    var gap = 0.295;
     var uSec = lit;
     var top = uSec + gap*3;
     var shift = Math.max(0, top - 0.965);
     var us = [uSec + gap*3 - shift, uSec + gap*2 - shift, uSec + gap - shift, uSec - shift];
     us = us.map(function(u){ return Math.max(0.045, Math.min(0.965, u)); });
-    var size = Math.min(g.w*0.135, 50);
+    var size = Math.min(g.w*0.122, 45);
     var v = parts();
     gCount.items = [];
     var lb = document.getElementById('labels');
@@ -504,11 +505,11 @@
       var el = lb.children[i];
       if (el){
         el.style.left = p[0] + 'px';
-        el.style.top = (p[1] + size*0.40 + 23) + 'px';
+        el.style.top = (p[1] + size*0.40 + 14) + 'px';
       }
     }
     gCount.buildMask();
-    drawRoad(lit);
+    drawRoad(lit, us[3] - 0.075);
   }
 
   function pad(n){ return n < 10 ? '0'+n : ''+n; }
@@ -600,7 +601,7 @@
   var WISH_KEY = 'ny2027-wish';
   function markWished(){
     body.classList.add('wished');
-    wishEl.innerHTML = 'Wish made <span class="e">&#10024;</span>';
+    wishEl.innerHTML = 'Wish made';
     wishEl.setAttribute('aria-pressed','true');
   }
   function riseFrom(x,y){
