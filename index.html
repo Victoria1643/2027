@@ -215,8 +215,8 @@
   body.dawn .midnight{opacity:1}
   body.dawn .scene{opacity:0;transition:opacity 1s ease 1.2s;pointer-events:none}
   .glit{display:block;pointer-events:none;filter:drop-shadow(0 0 18px rgba(232,176,78,.26))}
-  #gHero{width:min(86vw,1080px)}
-  #gYear{width:min(64vw,760px)}
+  #gHero{width:min(90vw,1200px)}
+  #gYear{width:min(80vw,900px)}
 
   @media (max-height: 760px){
     .road{display:none}
@@ -429,25 +429,27 @@
     c.setTransform(1,0,0,1,0,0);
     c.globalCompositeOperation = 'source-over';
     c.clearRect(0,0,w,h);
+    var g = c.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,'rgba(255,250,226,1)');
+    g.addColorStop(.28,'rgba(253,231,175,1)');
+    g.addColorStop(.60,'rgba(230,184,96,1)');
+    g.addColorStop(1,'rgba(178,124,42,1)');
+    c.fillStyle = g; c.fillRect(0,0,w,h);
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha = .95;
     c.fillStyle = c.createPattern(this.o.dense ? tiles.tiny : tiles.fine, 'repeat'); c.fillRect(0,0,w,h);
-    c.globalAlpha = .8;
-    c.fillStyle = c.createPattern(this.o.dense ? tiles.fine : tiles.coarse, 'repeat'); c.fillRect(0,0,w,h);
+    c.globalAlpha = .60;
+    c.fillStyle = c.createPattern(tiles.coarse, 'repeat'); c.fillRect(0,0,w,h);
     c.globalAlpha = 1;
     c.globalCompositeOperation = 'destination-in';
     c.drawImage(this.mask, 0, 0);
     c.globalCompositeOperation = 'source-atop';
-    var g = c.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,'rgba(255,250,226,1)');
-    g.addColorStop(.30,'rgba(252,226,164,.98)');
-    g.addColorStop(.62,'rgba(224,176,86,.98)');
-    g.addColorStop(1,'rgba(170,118,38,1)');
-    c.fillStyle = g; c.fillRect(0,0,w,h);
-    c.globalCompositeOperation = 'source-over';
     if (this.tint){
-      c.globalAlpha = (this.o.ghost == null ? 0.46 : this.o.ghost);
+      c.globalAlpha = (this.o.ghost == null ? 0.20 : this.o.ghost);
       c.drawImage(this.tint, 0, 0);
       c.globalAlpha = 1;
     }
+    c.globalCompositeOperation = 'source-over';
     this.pickGlints();
   };
 
@@ -459,12 +461,12 @@
       for (var x=0;x<w;x+=4){ if (d[(y*w+x)*4+3] > 90) pts.push(x,y); }
     }
     var n = pts.length/2;
-    var want = Math.min(reduced ? 80 : 240, n);
+    var want = Math.min(reduced ? 140 : 560, n);
     this.glints = [];
     for (var i=0;i<want;i++){
       var k = (Math.random()*n)|0;
       this.glints.push({ x:pts[k*2], y:pts[k*2+1], ph: Math.random()*6.283,
-        sp: 0.5 + Math.random()*1.7, s: (1.1 + Math.random()*1.7)*DPR });
+        sp: 0.5 + Math.random()*1.7, s: (1.4 + Math.random()*2.6)*DPR });
     }
   };
 
@@ -490,8 +492,8 @@
       var p = this.glints[i];
       var tw = Math.pow(0.5+0.5*Math.sin(t*0.0022*p.sp + p.ph), 3);
       if (tw < 0.05) continue;
-      var s = p.s*3.2*(0.55 + tw*0.9);
-      c.globalAlpha = tw*0.75;
+      var s = p.s*3.6*(0.55 + tw*0.9);
+      c.globalAlpha = Math.min(1, tw*0.95);
       c.drawImage(spriteGlow, p.x-s/2, p.y-s/2, s, s);
     }
     c.globalAlpha = 1;
@@ -713,37 +715,50 @@
     placeCountdown();
     fitCard();
 
-    gHero.layout(Math.min(W*0.94,1180) - 8, Math.min(W*0.115, H*0.16));
-    gYear.layout(Math.min(W*0.64,760) - 6, Math.min(W*0.20, H*0.235));
+    gHero.layout(Math.min(W*0.90,1200) - 4, Math.min(W*0.125, H*0.185));
+    gYear.layout(Math.min(W*0.80,900) - 4, Math.min(W*0.30, H*0.30));
 
   }
 
   /* ---------- fireworks ---------- */
   function burst(x, y, power, warm){
-    var n = reduced ? 18 : 46;
+    var n = reduced ? 26 : (W < 620 ? 70 : 120);
     var gold = ['#FFE9B0','#F3DE9E','#FFF6D8','#E8C87A'];
     var red  = ['#E0455F','#B32642','#FF8FA0','#D6465E'];
     var set  = warm ? gold : red;
-    var base = set[(Math.random()*set.length)|0];
     for (var i=0;i<n;i++){
-      var a = (i/n)*6.2832 + Math.random()*0.16;
-      var sp = power*(0.55 + Math.random()*0.75);
+      var a = (i/n)*6.2832 + Math.random()*0.14;
+      var sp = power*(0.55 + Math.random()*0.80);
       B.push({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:1,
-        decay:0.0055 + Math.random()*0.006,
-        w:1.0 + Math.random()*1.4, red: !warm });
+        decay:0.0040 + Math.random()*0.0045,
+        w:1.6 + Math.random()*2.0, red: !warm });
+    }
+    for (var f2=0;f2<7;f2++){
+      B.push({ x:x, y:y, vx:(Math.random()-0.5)*0.9, vy:(Math.random()-0.5)*0.9,
+        life:1, decay:0.045, w:6.5 + Math.random()*4, red: !warm });
     }
   }
-  function bloomSpot(){
-    var cw = document.getElementById('cardwrap');
-    var r = cw ? cw.getBoundingClientRect() : null;
-    for (var i=0;i<14;i++){
-      var x = W*(0.10 + Math.random()*0.80), y = H*(0.10 + Math.random()*0.46);
-      if (!r) return [x,y];
-      if (x < r.left-56 || x > r.right+56 || y < r.top-56 || y > r.bottom+56) return [x,y];
+  function bloomSpot(power){
+    var pad = 46 + (power||2)*26;
+    var rects = [];
+    var ids = ['cardwrap','gHero','gYear'];
+    for (var q=0;q<ids.length;q++){
+      var el = document.getElementById(ids[q]);
+      if (el) rects.push(el.getBoundingClientRect());
+    }
+    for (var i=0;i<30;i++){
+      var x = W*(0.06 + Math.random()*0.88), y = H*(0.05 + Math.random()*0.62);
+      var ok = true;
+      for (var j=0;j<rects.length;j++){
+        var r = rects[j];
+        if (r.width < 4) continue;
+        if (x > r.left-pad && x < r.right+pad && y > r.top-pad && y < r.bottom+pad){ ok = false; break; }
+      }
+      if (ok) return [x,y];
     }
     return null;
   }
-  var nextBloom = 0;
+  var nextBloom = 0, dawnStart = 0;
 
   var t0 = performance.now(), lastT = t0;
   function frame(now){
@@ -751,15 +766,20 @@
     var t = now - t0, dt = Math.min(48, now-lastT)/16.7; lastT = now;
 
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.globalAlpha = Math.min(1, 0.42*dt);
+    ctx.globalAlpha = Math.min(1, 0.17*dt);
     ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
     ctx.globalAlpha = 1;
 
-    if (!reduced && now > nextBloom && body.classList.contains('dawn')){
-      var s = bloomSpot();
-      if (s) burst(s[0], s[1], (W<620?1.9:2.9)*(0.8+Math.random()*0.6), Math.random() < 0.55);
-      if (Math.random() < 0.35){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], 2.1, Math.random()<0.5); }
-      nextBloom = now + 900 + Math.random()*1100;
+    if (!reduced && body.classList.contains('dawn')){
+      if (!dawnStart) dawnStart = now;
+      if (now > nextBloom){
+        var pw = (W<620?1.45:2.5)*(0.8+Math.random()*0.55);
+        var s = bloomSpot(pw);
+        if (s) burst(s[0], s[1], pw, Math.random() < 0.5);
+        if (Math.random() < 0.5){ var s2 = bloomSpot(pw*0.8); if (s2) burst(s2[0], s2[1], pw*0.8, Math.random()<0.5); }
+        var early = (now - dawnStart) < 5500;
+        nextBloom = now + (early ? 240 + Math.random()*200 : 620 + Math.random()*900);
+      }
     }
 
     if (B.length){
@@ -767,7 +787,7 @@
       for (var k=B.length-1;k>=0;k--){
         var b = B[k];
         b.x += b.vx*dt; b.y += b.vy*dt;
-        b.vy += 0.030*dt; b.vx *= 0.988; b.vy *= 0.988;
+        b.vy += 0.013*dt; b.vx *= 0.984; b.vy *= 0.984;
         b.life -= b.decay*dt;
         if (b.life <= 0 || b.y > H+50 || b.x < -60 || b.x > W+60){ B.splice(k,1); continue; }
         var f = Math.max(0,b.life);
