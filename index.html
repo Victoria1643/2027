@@ -475,8 +475,7 @@
     var col = COLS[(Math.random()*COLS.length)|0];
     var col2 = COLS[(Math.random()*COLS.length)|0];
     var power = (wide ? 3.4 : 2.3) * (0.8 + Math.random()*0.5);
-    // a brief spark at the heart of the burst, not a white ball
-    parts.push({x:cx, y:cy, vx:0, vy:0, life:.85, decay:0.075, col:'#FFEFC0', w:wide?2.6:2.1, core:1});
+
     for (var i=0;i<n;i++){
       var a = (i/n) * Math.PI*2 + (Math.random()-0.5)*0.14;
       var ring = i % 3 === 0 ? 0.55 : 1;            // inner + outer shell
@@ -519,8 +518,8 @@
       p.life -= p.decay*dt;
       if (p.life <= 0 || p.y > innerHeight + 60 || p.x < -80 || p.x > innerWidth + 80){ parts.splice(i,1); continue; }
       var f = Math.max(0, p.life);
-      ctx.globalAlpha = f * (p.core ? .55 : .92);
-      ctx.shadowBlur = (p.core ? 7 : 4.5) * dpr; ctx.shadowColor = p.col;
+      ctx.globalAlpha = f * 0.9;
+      ctx.shadowBlur = 4.5 * dpr; ctx.shadowColor = p.col;
       ctx.fillStyle = p.col;
       ctx.beginPath();
       ctx.arc(p.x*dpr, p.y*dpr, p.w*dpr*(0.5+f*0.6), 0, 6.2832);
