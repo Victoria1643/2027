@@ -79,7 +79,7 @@
   .frame .d4{right:clamp(6px,1.2vw,14px);bottom:clamp(6px,1.2vw,14px)}
 
   /* ---------- the closed envelope: wine, full bleed ---------- */
-  .env{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity 1.5s ease;
+  .env{--flapd:clamp(70px,20vw,34vh);position:fixed;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity 1.5s ease;
     background:
       radial-gradient(96% 42% at 50% -6%, rgba(62,14,26,.6), rgba(20,5,10,0) 72%),
       linear-gradient(180deg,#1C050A 0%,#180409 26%,#1D060B 58%,#150408 100%)}
@@ -88,7 +88,7 @@
       radial-gradient(88% 30% at 50% -2%, rgba(255,196,166,.055), rgba(255,196,166,0) 70%),
       radial-gradient(120% 92% at 50% 18%, #4C1017 0%, #410C13 40%, #32090F 74%, #230609 100%);
     box-shadow:0 -2px 5px rgba(0,0,0,.5), 0 -20px 44px rgba(0,0,0,.45)}
-  .envflap{position:absolute;left:0;right:0;top:31vh;height:11.5vh;
+  .envflap{position:absolute;left:0;right:0;top:31vh;height:var(--flapd);
     filter:drop-shadow(0 1px 0 rgba(255,214,190,.10)) drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 6px 14px rgba(0,0,0,.3))}
   .envseam{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;filter:blur(.7px)}
   .envflap b{position:absolute;inset:0;display:block;
@@ -125,7 +125,7 @@
   .openline{position:absolute;left:50%;top:23.5%;transform:translate(-50%,-50%);white-space:nowrap;
     font-size:clamp(23px,7vw,46px);font-weight:300;letter-spacing:.13em;color:#E4C07A;
     text-shadow:0 1px 0 rgba(255,246,226,.5), 0 0 30px rgba(255,206,130,.2)}
-  .sealbtn{position:absolute;left:50%;top:43.1%;transform:translate(-50%,-50%);
+  .sealbtn{position:absolute;left:50%;top:calc(31vh + var(--flapd));transform:translate(-50%,-58%);
     width:clamp(54px,13vw,88px);aspect-ratio:1;border:0;padding:0;background:none;pointer-events:auto;
     cursor:pointer;filter:drop-shadow(0 10px 18px rgba(20,4,8,.55))}
   body.open .sealbtn{pointer-events:none}
