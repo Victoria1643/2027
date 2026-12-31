@@ -739,33 +739,34 @@
     }
   }
   function bloomSpot(){
-    var rects = [];
-    var ids = ['gHero','gYear'];
-    for (var q=0;q<ids.length;q++){
-      var el = document.getElementById(ids[q]);
-      if (el) rects.push(el.getBoundingClientRect());
-    }
-    var best = null, bestRoom = -1;
-    for (var i=0;i<28;i++){
+    var hr = null, yr = null;
+    var he = document.getElementById('gHero'); if (he) hr = he.getBoundingClientRect();
+    var ye = document.getElementById('gYear'); if (ye) yr = ye.getBoundingClientRect();
+    var best = null, bestPower = -1;
+    for (var i=0;i<36;i++){
       var x = W*(0.10 + Math.random()*0.80);
-      var y = (i % 2 === 0) ? H*(0.58 + Math.random()*0.30) : H*(0.10 + Math.random()*0.80);
-      var room = Math.min(x, W-x, y, H-y);
-      var clear = true;
-      for (var j=0;j<rects.length;j++){
-        var r = rects[j];
-        if (r.width < 4) continue;
-        var dx = Math.max(r.left - x, 0, x - r.right);
-        var dy = Math.max(r.top - y, 0, y - r.bottom);
-        var d = Math.sqrt(dx*dx + dy*dy);
-        if (d < 24){ clear = false; break; }
-        if (d < room) room = d;
+      var y = (i % 2 === 0) ? H*(0.62 + Math.random()*0.26) : H*(0.07 + Math.random()*0.27);
+      var edge = Math.min(x, W-x, y, H-y);
+      if (edge < 72) continue;
+      var dHero = 9999;
+      if (hr && hr.width > 4){
+        var dx = Math.max(hr.left - x, 0, x - hr.right);
+        var dy = Math.max(hr.top - y, 0, y - hr.bottom);
+        dHero = Math.sqrt(dx*dx + dy*dy);
       }
-      if (!clear || room < 85) continue;
-      if (room > bestRoom){ bestRoom = room; best = [x, y]; }
+      if (dHero < 34) continue;
+      if (yr && yr.width > 4){
+        var ex = Math.max(yr.left - x, 0, x - yr.right);
+        var ey = Math.max(yr.top - y, 0, y - yr.bottom);
+        if (Math.sqrt(ex*ex + ey*ey) < 26) continue;
+      }
+      var power = Math.min(edge/110, (dHero-18)/84, 2.2);
+      if (power < 0.9) continue;
+      if (power > bestPower){ bestPower = power; best = [x, y, power]; }
     }
-    if (!best) return null;
-    return [best[0], best[1], Math.max(1.0, Math.min(2.2, bestRoom/66))];
+    return best;
   }
+
   var nextBloom = 0, dawnStart = 0;
 
   var t0 = performance.now(), lastT = t0;
@@ -783,9 +784,9 @@
       if (now > nextBloom){
         var s = bloomSpot();
         if (s) burst(s[0], s[1], s[2], Math.random() < 0.5);
-        if (Math.random() < 0.55){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], s2[2]*0.85, Math.random()<0.5); }
+        if (Math.random() < 0.8){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], s2[2]*0.85, Math.random()<0.5); }
         var early = (now - dawnStart) < 5500;
-        nextBloom = now + (early ? 240 + Math.random()*200 : 620 + Math.random()*900);
+        nextBloom = now + (early ? 190 + Math.random()*170 : 520 + Math.random()*760);
       }
     }
 
