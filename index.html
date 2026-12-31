@@ -42,7 +42,7 @@
   body.instant .refcard{transition:none}
 
   /* ---------- wine velvet ---------- */
-  .room{position:fixed;inset:0;z-index:0;
+  .room{position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
       radial-gradient(118% 76% at 50% 0%, rgba(72,16,31,.92) 0%, rgba(46,11,23,.62) 34%, rgba(26,8,16,0) 74%),
       radial-gradient(100% 66% at 8% 94%, rgba(64,14,28,.85) 0%, rgba(26,8,16,0) 70%),
@@ -95,7 +95,7 @@
   .frame .d3{left:clamp(6px,1.2vw,14px);bottom:clamp(6px,1.2vw,14px)}
   .frame .d4{right:clamp(6px,1.2vw,14px);bottom:clamp(6px,1.2vw,14px)}
 
-  body:not(.open) .frame{opacity:0}
+  body:not(.open):not(.dawn) .frame{opacity:0}
 
   /* ---------- the closed envelope: wine, full bleed ---------- */
   .env{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity 1.5s ease;
@@ -218,6 +218,20 @@
   #gHero{width:min(84vw,1100px)}
   #gYear{width:min(80vw,900px)}
 
+  /* ---------- opened after midnight: greeting, her message, the wish ---------- */
+  body.post .midnight{opacity:1;transition:opacity 1.2s ease .45s;justify-content:flex-start;
+    padding:clamp(6px,2.6vh,30px) 3vw clamp(8px,2.6vh,30px);gap:clamp(2px,1vh,12px);overflow-y:auto}
+  body.post .midnight > :first-child{margin-top:auto}
+  body.post .midnight > :last-child{margin-bottom:auto}
+  body.post .midnight .msg{max-width:min(86vw,540px);margin-top:clamp(8px,2.2vh,22px);
+    font-size:clamp(12.5px,3.2vw,15.5px);line-height:1.6}
+  body.post .midnight .wish{pointer-events:auto;margin-top:clamp(6px,1.6vh,14px)}
+  @media (max-height: 520px){
+    body.post .midnight{padding:2px 3vw}
+    body.post .midnight .msg{font-size:12px;line-height:1.5}
+    body.post .midnight .wish{margin-top:4px}
+  }
+
   @media (max-height: 760px){
     .road{display:none}
     .msg{font-size:clamp(11px,2.3vw,13.5px)}
@@ -288,6 +302,7 @@
   "use strict";
 
   var TARGET = new Date(2027, 0, 1, 0, 0, 0, 0);
+  var loadedAfter = Date.now() >= TARGET.getTime();
   var body = document.body;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -771,6 +786,26 @@
     return null;
   }
 
+  /* after midnight the greeting shares the screen with her message, so bursts take
+     the roomiest clear space they can find, never touching type */
+  function bloomSpotPost(){
+    var hr = document.getElementById('gHero').getBoundingClientRect();
+    var yr = document.getElementById('gYear').getBoundingClientRect();
+    var mr = document.getElementById('msg').getBoundingClientRect();
+    var wr = document.getElementById('wish').getBoundingClientRect();
+    var best = null, bestRoom = -9999;
+    for (var i=0;i<44;i++){
+      var x = W*(0.06 + Math.random()*0.88);
+      var y = H*(0.04 + Math.random()*0.92);
+      var room = Math.min(x, W-x, y, H-y) - 14;
+      room = Math.min(room, rectDist(hr,x,y) - 30, rectDist(yr,x,y) - 26,
+                      rectDist(mr,x,y) - 26, rectDist(wr,x,y) - 24);
+      if (room > bestRoom){ bestRoom = room; best = [x, y, Math.min(2.2, room/55)]; }
+    }
+    if (best && best[2] >= 0.5) return best;
+    return null;
+  }
+
   var nextBloom = 0, dawnStart = 0;
 
   var t0 = performance.now(), lastT = t0;
@@ -786,9 +821,9 @@
     if (!reduced && body.classList.contains('dawn')){
       if (!dawnStart) dawnStart = now;
       if (now > nextBloom){
-        var s = bloomSpot();
+        var s = body.classList.contains('post') ? bloomSpotPost() : bloomSpot();
         if (s) burst(s[0], s[1], s[2], Math.random() < 0.5);
-        if (Math.random() < 0.8){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], s2[2]*0.85, Math.random()<0.5); }
+        if (Math.random() < 0.8){ var s2 = body.classList.contains('post') ? bloomSpotPost() : bloomSpot(); if (s2) burst(s2[0], s2[1], s2[2]*0.85, Math.random()<0.5); }
         var early = (now - dawnStart) < 5500;
         nextBloom = now + (early ? 190 + Math.random()*170 : 520 + Math.random()*760);
       }
@@ -845,7 +880,20 @@
     body.classList.add('cracked','open');
     sealBtn.setAttribute('aria-expanded','true');
     sealBtn.setAttribute('aria-label','New Year card opened');
+    if (Date.now() >= TARGET.getTime()) goPost();
     setTimeout(function(){ layout(); }, 60);
+  }
+
+  /* the card opened after midnight: greeting and fireworks where the countdown was,
+     her message and the wish underneath */
+  function goPost(){
+    if (body.classList.contains('post')) return;
+    var mid = document.getElementById('midnight');
+    mid.appendChild(document.getElementById('msg'));
+    mid.appendChild(wishEl);
+    body.classList.add('post');
+    dawn();
+    setTimeout(function(){ layout(); }, 90);
   }
   sealBtn.addEventListener('click', function(e){ e.preventDefault(); open(false); });
 
@@ -864,7 +912,7 @@
   function tick(){
     if (Date.now() >= TARGET.getTime()){
       if (lastKey !== '00 00 00 00'){ lastKey = '00 00 00 00'; placeCountdown(); }
-      dawn();
+      if (!loadedAfter || body.classList.contains('open')) dawn();
       drawRoad(1);
       return;
     }
