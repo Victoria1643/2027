@@ -15,7 +15,7 @@
     --cream:#F8F0DE;
     --gold:#C29345;
     --gold-lt:#F0DCA6;
-    --flapd:clamp(70px,20vw,34vh);
+    --flapd:30vh;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -62,7 +62,7 @@
   #sparks{position:fixed;inset:0;z-index:2;display:block;pointer-events:none}
 
   /* ---------- the gold frame ---------- */
-  .frame{position:fixed;inset:clamp(9px,2vw,24px);z-index:4;pointer-events:none;
+  .frame{position:fixed;inset:clamp(9px,2vw,24px);z-index:4;pointer-events:none;transition:opacity 1.1s ease;
     border:1px solid rgba(216,180,104,.42);
     box-shadow:inset 0 0 0 1px rgba(216,180,104,.10), 0 0 22px rgba(216,180,104,.06)}
   .frame::before,.frame::after,
@@ -79,26 +79,32 @@
   .frame .d3{left:clamp(6px,1.2vw,14px);bottom:clamp(6px,1.2vw,14px)}
   .frame .d4{right:clamp(6px,1.2vw,14px);bottom:clamp(6px,1.2vw,14px)}
 
+  body:not(.open) .frame{opacity:0}
+
   /* ---------- the closed envelope: wine, full bleed ---------- */
   .env{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity 1.5s ease;
     background:
       radial-gradient(96% 42% at 50% -6%, rgba(62,14,26,.6), rgba(20,5,10,0) 72%),
       linear-gradient(180deg,#1C050A 0%,#180409 26%,#1D060B 58%,#150408 100%)}
-  .envbody{position:absolute;left:0;right:0;top:31vh;bottom:0;
+  .envbody{position:absolute;left:0;right:0;top:32vh;bottom:0;
     background:
-      radial-gradient(88% 30% at 50% -2%, rgba(255,196,166,.055), rgba(255,196,166,0) 70%),
+      linear-gradient(180deg, rgba(0,0,0,0) 34%, rgba(0,0,0,.16) 68%, rgba(0,0,0,.42) 100%),
+      radial-gradient(62% 40% at 24% 14%, rgba(255,192,152,.075), rgba(255,192,152,0) 72%),
+      radial-gradient(70% 44% at 76% 26%, rgba(255,168,138,.055), rgba(255,168,138,0) 74%),
+      radial-gradient(88% 30% at 50% -2%, rgba(255,196,166,.05), rgba(255,196,166,0) 70%),
       radial-gradient(120% 92% at 50% 18%, #4C1017 0%, #410C13 40%, #32090F 74%, #230609 100%);
     box-shadow:0 -2px 5px rgba(0,0,0,.5), 0 -20px 44px rgba(0,0,0,.45)}
-  .envflap{position:absolute;left:0;right:0;top:31vh;height:var(--flapd);
+  .envflap{position:absolute;left:0;right:0;top:32vh;height:var(--flapd);
     filter:drop-shadow(0 1px 0 rgba(255,214,190,.10)) drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 6px 14px rgba(0,0,0,.3))}
   .envseam{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;filter:blur(.7px)}
   .envflap b{position:absolute;inset:0;display:block;
     background:linear-gradient(180deg, rgba(255,214,190,.035) 0%, rgba(255,214,190,.012) 46%, rgba(0,0,0,.07) 100%);
     clip-path:polygon(0 0,100% 0,50% 100%)}
-  .env::after{content:"";position:absolute;inset:0;opacity:.72;mix-blend-mode:overlay;
+  .env::after{content:"";position:absolute;inset:0;opacity:.62;mix-blend-mode:overlay;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.026 .034' numOctaves='4' seed='7'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23l)' opacity='.85'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .016' numOctaves='3' seed='7'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23l)' opacity='.7'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    background-size:1400px 1400px,160px 160px}
   body.open .env{opacity:0}
   body.dawn .env{opacity:0;transition:opacity 1.2s ease}
 
@@ -124,9 +130,9 @@
   .openstate{position:fixed;inset:0;z-index:5;pointer-events:none;transition:opacity .8s ease}
   body.open .openstate{opacity:0}
   .openline{position:absolute;left:50%;top:23.5%;transform:translate(-50%,-50%);white-space:nowrap;
-    font-size:clamp(23px,7vw,46px);font-weight:300;letter-spacing:.13em;color:#E4C07A;
+    font-size:clamp(31px,9vw,88px);font-weight:300;letter-spacing:.11em;color:#E4C07A;
     text-shadow:0 1px 0 rgba(255,246,226,.5), 0 0 30px rgba(255,206,130,.2)}
-  .sealbtn{position:absolute;left:50%;top:calc(31vh + var(--flapd));transform:translate(-50%,-58%);
+  .sealbtn{position:absolute;left:50%;top:calc(32vh + var(--flapd));transform:translate(-50%,-58%);
     width:clamp(54px,13vw,88px);aspect-ratio:1;border:0;padding:0;background:none;pointer-events:auto;
     cursor:pointer;filter:drop-shadow(0 10px 18px rgba(20,4,8,.55))}
   body.open .sealbtn{pointer-events:none}
@@ -561,7 +567,7 @@
     c.clearRect(0,0,g.w,g.h);
 
     var size = Math.min(g.w*0.118, 44);
-    var lsize = Math.max(6.4, Math.min(9, g.w*0.0235));
+    var lsize = Math.max(7.6, Math.min(11, g.w*0.029));
     var digitFont = '500 ' + size + 'px ' + SERIF;
     var labelFont = '500 ' + lsize + 'px ' + SERIF;
 
@@ -609,7 +615,7 @@
     var sparkU = null;
     if (lit > 0.01){
       var su = Math.min(0.985, lit);
-      for (var k=0;k<90;k++){
+      for (var k=0;k<8;k++){
         var sp = roadXY(su, g);
         if (!inHoles(holes, sp[0], sp[1], 10)){ sparkU = su; break; }
         su -= 0.005;
@@ -627,12 +633,14 @@
     }
     c.shadowBlur = 0; c.shadowOffsetY = 0;
     c.font = labelFont;
-    c.fillStyle = 'rgba(238,208,150,.88)';
+    c.fillStyle = '#F7E4B8';
+    c.shadowColor = 'rgba(40,6,16,.75)'; c.shadowBlur = 5;
     if ('letterSpacing' in c) c.letterSpacing = trackPx.toFixed(2)+'px';
     for (i=0;i<4;i++){
       c.fillText(LABEL_NAMES[i], pos[i][0] + trackPx/2, cy[i] + glyphH/2 + gapPx + lAsc);
     }
     if ('letterSpacing' in c) c.letterSpacing = '0px';
+    c.shadowBlur = 0;
     gCount.items = [];
   }
 
@@ -710,7 +718,7 @@
     ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
     ctx.globalAlpha = 1;
 
-    if (!reduced && now > nextBloom){
+    if (!reduced && now > nextBloom && body.classList.contains('dawn')){
       var s = bloomSpot();
       if (s) burst(s[0], s[1], (W<620?1.9:2.9)*(0.8+Math.random()*0.6), Math.random() < 0.55);
       if (Math.random() < 0.35){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], 2.1, Math.random()<0.5); }
@@ -772,8 +780,6 @@
     if (!reduced){
       var r = sealBtn.getBoundingClientRect();
       burst(r.left + r.width/2, r.top + r.height/2, 1.7, true);
-      setTimeout(function(){ var s = bloomSpot(); if (s) burst(s[0], s[1], 3.2, false); }, 220);
-      setTimeout(function(){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], 2.5, true); }, 620);
     }
     setTimeout(function(){ layout(); }, 60);
   }
