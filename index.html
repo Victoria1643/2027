@@ -777,10 +777,6 @@
     body.classList.add('cracked','open');
     sealBtn.setAttribute('aria-expanded','true');
     sealBtn.setAttribute('aria-label','New Year card opened');
-    if (!reduced){
-      var r = sealBtn.getBoundingClientRect();
-      burst(r.left + r.width/2, r.top + r.height/2, 1.7, true);
-    }
     setTimeout(function(){ layout(); }, 60);
   }
   sealBtn.addEventListener('click', function(e){ e.preventDefault(); open(false); });
