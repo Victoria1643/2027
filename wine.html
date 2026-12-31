@@ -730,7 +730,7 @@
       var a = (i/n)*6.2832 + Math.random()*0.14;
       var sp = power*(0.55 + Math.random()*0.80);
       B.push({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:1,
-        decay:0.0040 + Math.random()*0.0045,
+        decay:(0.0040 + Math.random()*0.0045)*(power < 1.4 ? 0.60 : 1),
         w:1.6 + Math.random()*2.0, red: !warm });
     }
     for (var f2=0;f2<7;f2++){
