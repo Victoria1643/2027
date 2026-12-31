@@ -93,6 +93,7 @@
   .cardgold::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
   .cardgold::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 
+  body.instant .inside,body.instant .openstate,body.instant .sealbtn .wax,body.instant .sealbtn b{transition:none !important}
   /* closed */
   .openstate{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:clamp(14px,3vh,26px);padding:clamp(48px,12vh,96px) 20px;transition:opacity .7s ease, transform .8s ease}
@@ -128,6 +129,12 @@
     pointer-events:none}
   body.open .inside{opacity:1;transform:translateY(0);pointer-events:auto}
   .roadwrap{position:relative;width:100%;height:clamp(300px,74vw,352px)}
+  @media (max-height:640px){
+    .roadwrap{height:clamp(168px,44vh,250px)}
+    .msg{font-size:clamp(11.5px,2.4vw,14px);line-height:1.55}
+    .inside{padding:clamp(14px,3.4vh,26px) clamp(16px,4vw,34px) clamp(16px,3.6vh,28px)}
+    .openstate{padding:clamp(22px,7vh,56px) 20px}
+  }
   #roadcv,#gCount{position:absolute;inset:0;display:block;pointer-events:none}
   .labels{position:absolute;inset:0;pointer-events:none}
   .labels span{position:absolute;transform:translate(-50%,0);white-space:nowrap;
@@ -607,6 +614,20 @@
             pad(Math.floor((secs%3600)/60)), pad(secs%60)];
   }
 
+  function fitCard(){
+    var cw = document.getElementById('cardwrap');
+    if (!cw) return;
+    cw.style.transform = '';
+    var r = cw.getBoundingClientRect();
+    if (!r.height) return;
+    var availH = H - 22, availW = W - 16;
+    var sc = Math.min(1, availH/r.height, availW/r.width);
+    if (sc < 0.999){
+      cw.style.transformOrigin = 'center center';
+      cw.style.transform = 'scale(' + sc.toFixed(4) + ')';
+    }
+  }
+
   function layout(){
     W = window.innerWidth; H = window.innerHeight;
     DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -616,6 +637,7 @@
     ctx.clearRect(0,0,W,H);
 
     placeCountdown();
+    fitCard();
 
     gHero.layout(Math.min(W*0.94,1180) - 8, Math.min(W*0.115, H*0.16));
     gYear.layout(Math.min(W*0.64,760) - 6, Math.min(W*0.20, H*0.235));
@@ -761,7 +783,7 @@
 
   window.nyOpen = function(){ open(false); };
   window.nyDawn = function(){ dawn(); };
-  if (location.hash === '#open'){ open(true); }
+  if (location.hash === '#open'){ body.classList.add('instant'); open(true); }
   if (location.hash === '#dawn'){ dawn(); }
 })();
 </script>
