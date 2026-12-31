@@ -215,7 +215,7 @@
   body.dawn .midnight{opacity:1}
   body.dawn .scene{opacity:0;transition:opacity 1s ease 1.2s;pointer-events:none}
   .glit{display:block;pointer-events:none;filter:drop-shadow(0 0 18px rgba(232,176,78,.26))}
-  #gHero{width:min(90vw,1200px)}
+  #gHero{width:min(84vw,1100px)}
   #gYear{width:min(80vw,900px)}
 
   @media (max-height: 760px){
@@ -715,7 +715,7 @@
     placeCountdown();
     fitCard();
 
-    gHero.layout(Math.min(W*0.90,1200) - 4, Math.min(W*0.125, H*0.185));
+    gHero.layout(Math.min(W*0.84,1100) - 4, Math.min(W*0.125, H*0.185));
     gYear.layout(Math.min(W*0.80,900) - 4, Math.min(W*0.30, H*0.30));
 
   }
@@ -738,25 +738,33 @@
         life:1, decay:0.045, w:6.5 + Math.random()*4, red: !warm });
     }
   }
-  function bloomSpot(power){
-    var pad = 46 + (power||2)*26;
+  function bloomSpot(){
     var rects = [];
-    var ids = ['cardwrap','gHero','gYear'];
+    var ids = ['gHero','gYear'];
     for (var q=0;q<ids.length;q++){
       var el = document.getElementById(ids[q]);
       if (el) rects.push(el.getBoundingClientRect());
     }
-    for (var i=0;i<30;i++){
-      var x = W*(0.06 + Math.random()*0.88), y = H*(0.05 + Math.random()*0.62);
-      var ok = true;
+    var best = null, bestRoom = -1;
+    for (var i=0;i<28;i++){
+      var x = W*(0.10 + Math.random()*0.80);
+      var y = (i % 2 === 0) ? H*(0.58 + Math.random()*0.30) : H*(0.10 + Math.random()*0.80);
+      var room = Math.min(x, W-x, y, H-y);
+      var clear = true;
       for (var j=0;j<rects.length;j++){
         var r = rects[j];
         if (r.width < 4) continue;
-        if (x > r.left-pad && x < r.right+pad && y > r.top-pad && y < r.bottom+pad){ ok = false; break; }
+        var dx = Math.max(r.left - x, 0, x - r.right);
+        var dy = Math.max(r.top - y, 0, y - r.bottom);
+        var d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 24){ clear = false; break; }
+        if (d < room) room = d;
       }
-      if (ok) return [x,y];
+      if (!clear || room < 85) continue;
+      if (room > bestRoom){ bestRoom = room; best = [x, y]; }
     }
-    return null;
+    if (!best) return null;
+    return [best[0], best[1], Math.max(1.0, Math.min(2.2, bestRoom/66))];
   }
   var nextBloom = 0, dawnStart = 0;
 
@@ -773,10 +781,9 @@
     if (!reduced && body.classList.contains('dawn')){
       if (!dawnStart) dawnStart = now;
       if (now > nextBloom){
-        var pw = (W<620?1.45:2.5)*(0.8+Math.random()*0.55);
-        var s = bloomSpot(pw);
-        if (s) burst(s[0], s[1], pw, Math.random() < 0.5);
-        if (Math.random() < 0.5){ var s2 = bloomSpot(pw*0.8); if (s2) burst(s2[0], s2[1], pw*0.8, Math.random()<0.5); }
+        var s = bloomSpot();
+        if (s) burst(s[0], s[1], s[2], Math.random() < 0.5);
+        if (Math.random() < 0.55){ var s2 = bloomSpot(); if (s2) burst(s2[0], s2[1], s2[2]*0.85, Math.random()<0.5); }
         var early = (now - dawnStart) < 5500;
         nextBloom = now + (early ? 240 + Math.random()*200 : 620 + Math.random()*900);
       }
