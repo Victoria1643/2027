@@ -52,7 +52,7 @@
     -webkit-mask-image:radial-gradient(circle, transparent 10%, #000 22%, rgba(0,0,0,.35) 44%, transparent 60%);
             mask-image:radial-gradient(circle, transparent 10%, #000 22%, rgba(0,0,0,.35) 44%, transparent 60%);
     animation:spin 150s linear infinite;
-    opacity:.55;
+    opacity:.45;
     pointer-events:none;
   }
   @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
@@ -177,7 +177,7 @@
   }
   .num.flip{animation:flip .42s cubic-bezier(.2,.8,.2,1)}
   @keyframes flip{
-    0%{transform:translateY(-12%);opacity:.22}
+    0%{transform:translateY(-9%);opacity:.55}
     100%{transform:translateY(0);opacity:.95}
   }
   .lbl{
@@ -240,9 +240,14 @@
     .num{font-size:clamp(56px,9vw,112px)}
   }
   @media (max-height:600px){
-    .windowwrap{--h:min(80vh, 96vw);max-width:340px}
+    .content{padding:12px;gap:6px}
+    .windowwrap{--h:min(68vh, 74vw);max-width:none}
     .tagline{display:none}
+    .num{font-size:clamp(34px,11vh,72px)}
   }
+  body.instant .flood,body.instant .finale,body.instant .yr,
+  body.instant .wish,body.instant .sub,body.instant .windowwrap,
+  body.instant .kicker,body.instant .bottom{transition:none!important}
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -320,6 +325,7 @@
     s: document.querySelector('[data-u="s"]')
   };
   var opened = false;
+  var firstRun = true;
 
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
   function put(el, v){
@@ -329,9 +335,10 @@
     void el.offsetWidth;
     el.classList.add('flip');
   }
-  function open(){
+  function open(instant){
     if (opened) return;
     opened = true;
+    if (instant) document.body.classList.add('instant');
     document.body.classList.add('open');
   }
 
@@ -355,7 +362,8 @@
 
   function frame(){
     var diff = target - Date.now();
-    if (diff <= 0){ open(); return; }
+    if (diff <= 0){ open(firstRun); firstRun = false; return; }
+    firstRun = false;
     put(els.d, String(Math.floor(diff / 86400000)));
     put(els.h, pad(Math.floor(diff / 3600000) % 24));
     put(els.m, pad(Math.floor(diff / 60000) % 60));
