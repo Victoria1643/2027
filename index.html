@@ -25,6 +25,22 @@
     -webkit-font-smoothing:antialiased;overflow:hidden;
   }
 
+  /* ---------- first page: her reference frame ---------- */
+  .refcard{position:fixed;inset:0;z-index:6;opacity:1;transition:opacity 1s ease;
+    background:linear-gradient(180deg,#25080F 0%,#24070E 40%,#21070D 58%,#1E060C 76%,#1A050B 100%)}
+  .plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(100vw, calc(100vh * 1.11852));aspect-ratio:302/270;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .plate img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
+  .sealhit{position:absolute;left:52.8%;top:75.2%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+  .sealhit:focus-visible{outline:2px solid rgba(214,178,110,.8);outline-offset:5px}
+  body.open .refcard{opacity:0;pointer-events:none}
+  body.dawn .refcard{opacity:0;pointer-events:none}
+  body.instant .refcard{transition:none}
+
   /* ---------- wine velvet ---------- */
   .room{position:fixed;inset:0;z-index:0;
     background:
@@ -190,16 +206,16 @@
   .wish .e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:.9em;vertical-align:-.05em}
   .wish:hover{color:#7E2338}
   .wish:focus-visible{outline:1px solid rgba(160,118,58,.8);outline-offset:5px;border-radius:2px}
-  body.wished .wish{opacity:.62;cursor:default}
+  body.wished .wish{opacity:.82;cursor:default;color:#E7CE96}
 
   /* ---------- midnight screen ---------- */
   .midnight{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:clamp(8px,2vh,24px);opacity:0;pointer-events:none;
-    transition:opacity 1.6s ease;padding:6vh 3vw}
+    transition:opacity 1.5s ease 1.2s;padding:6vh 3vw}
   body.dawn .midnight{opacity:1}
-  body.dawn .scene{opacity:0;transition:opacity 1.6s ease 2.2s;pointer-events:none}
+  body.dawn .scene{opacity:0;transition:opacity 1s ease 1.2s;pointer-events:none}
   .glit{display:block;pointer-events:none;filter:drop-shadow(0 0 18px rgba(232,176,78,.26))}
-  #gHero{width:min(94vw,1180px)}
+  #gHero{width:min(86vw,1080px)}
   #gYear{width:min(64vw,760px)}
 
   @media (max-height: 760px){
@@ -218,7 +234,12 @@
 <div class="vig"></div>
 <div class="grain"></div>
 <canvas id="sparks"></canvas>
-<div class="env" id="env" aria-hidden="true"><i class="envbody"></i><i class="envflap"><b></b><svg class="envseam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M0 0 L50 100 L100 0" fill="none" stroke="rgba(255,216,192,.085)" stroke-width="2" vector-effect="non-scaling-stroke" transform="translate(0,2.6)"/></svg></i></div>
+<div class="refcard" id="refcard">
+  <div class="plate">
+    <img src="assets/card4x.png" alt="An envelope sealed with red wax, with the words Open it above it" width="1208" height="1080" decoding="async">
+    <button class="sealhit" id="sealbtn" aria-label="Open the New Year card" aria-expanded="false"></button>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wax" x="-12%" y="-12%" width="124%" height="124%">
   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="6" result="n"/>
@@ -234,12 +255,7 @@
 </div>
 
 <main class="scene">
-  <div class="openstate" id="openstate">
-    <div class="openline">Open it</div>
-    <button class="sealbtn" id="sealbtn" aria-label="Open the New Year card" aria-expanded="false">
-      <i class="wax"></i><b>2027</b>
-    </button>
-  </div>
+  <div class="openstate" id="openstate"></div>
 
   <div class="cardwrap" id="cardwrap">
     <div class="cardbg"></div>
@@ -597,8 +613,8 @@
     var bottomReserve = 32;
     var cyFit = g.h - bottomReserve - (glyphH/2 + gapPx + labelH);
     var cyLit = g.h - 7 - lit*(g.h - 14);
-    var cyBottom = Math.min(cyFit, cyLit);
     var cyTopMin = glyphH/2 + 14;
+    var cyBottom = Math.min(cyFit, cyFit - lit*(g.h*0.14));
     var span = cyBottom - cyTopMin;
     var spacing = span > 0 ? span/3 : 0;
     var cy = [];
@@ -616,9 +632,22 @@
       pos.push([p[0], p[1], widths[i]]);
       holes.push({ x: p[0]-widths[i]/2-3, y: cy[i]-glyphH/2-4, w: widths[i]+6, h: glyphH+8 });
     }
+    var labelX = [];
     for (i=0;i<4;i++){
       var lTop = cy[i] + glyphH/2 + gapPx;
-      holes.push({ x: pos[i][0]-labelWidths[i]/2-4, y: lTop-4, w: labelWidths[i]+8, h: labelH+8 });
+      var lMid = lTop + labelH/2;
+      var lu = (g.h - 7 - lMid)/(g.h - 14);
+      var lrx = roadXY(lu, g)[0];
+      var lw = labelWidths[i], cx0 = pos[i][0], clr = lw/2 + 11;
+      var dx = 0;
+      if (lrx > cx0 - clr && lrx < cx0 + clr){
+        var shL = (cx0 + clr) - lrx;
+        var shR = lrx - (cx0 - clr);
+        dx = (shL < shR) ? -shL : shR;
+      }
+      var lcx = Math.max(lw/2 + 6, Math.min(g.w - lw/2 - 6, cx0 + dx));
+      labelX.push(lcx);
+      holes.push({ x: lcx-lw/2-4, y: lTop-4, w: lw+8, h: labelH+8 });
     }
     var sparkU = null;
     if (lit > 0.01){
@@ -645,7 +674,7 @@
     c.shadowColor = 'rgba(40,6,16,.75)'; c.shadowBlur = 5;
     if ('letterSpacing' in c) c.letterSpacing = trackPx.toFixed(2)+'px';
     for (i=0;i<4;i++){
-      c.fillText(LABEL_NAMES[i], pos[i][0] + trackPx/2, cy[i] + glyphH/2 + gapPx + lAsc);
+      c.fillText(LABEL_NAMES[i], labelX[i] + trackPx/2, cy[i] + glyphH/2 + gapPx + lAsc);
     }
     if ('letterSpacing' in c) c.letterSpacing = '0px';
     c.shadowBlur = 0;
@@ -772,11 +801,10 @@
     e.stopPropagation();
     if (body.classList.contains('wished')) return;
     markWished();
-    try { localStorage.setItem(WISH_KEY,'1'); } catch(err){}
     var r = wishEl.getBoundingClientRect();
     riseFrom(r.left + r.width/2, r.top + r.height/2);
   });
-  try { if (localStorage.getItem(WISH_KEY) === '1') markWished(); } catch(e){}
+  try { localStorage.removeItem(WISH_KEY); } catch(e){}
 
   /* ---------- opening ---------- */
   var sealBtn = document.getElementById('sealbtn');
@@ -803,6 +831,7 @@
   var lastKey = '';
   function tick(){
     if (Date.now() >= TARGET.getTime()){
+      if (lastKey !== '00 00 00 00'){ lastKey = '00 00 00 00'; placeCountdown(); }
       dawn();
       drawRoad(1);
       return;
@@ -829,8 +858,9 @@
 
   window.nyOpen = function(){ open(false); };
   window.nyDawn = function(){ dawn(); };
-  if (location.hash === '#open'){ body.classList.add('instant'); open(true); }
-  if (location.hash === '#dawn'){ dawn(); }
+  window.nyMidnight = function(){ TARGET = new Date(Date.now() - 1000); lastKey = ''; tick(); };
+  if (location.hash.indexOf('open') >= 0){ body.classList.add('instant'); open(true); }
+  if (location.hash.indexOf('dawn') >= 0){ TARGET = new Date(Date.now() - 1500); lastKey = ''; tick(); }
 })();
 </script>
 </body>
