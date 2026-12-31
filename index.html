@@ -13,9 +13,12 @@
   *,*::before,*::after{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#25060F}
   :root{
-    --gold:#E9CB84;
-    --gold-hi:#FFF4CE;
-    --gold-deep:#B8912F;
+    --gold:#F3DFA8;
+    --gold-hi:#FFF8E2;
+    --gold-deep:#C9A24A;
+    --champagne:#F3DFA8;
+    --champagne-hi:#FFF8E2;
+    --wine-deep:#12030A;
     --cream:#FBF3E2;
     --ink:#5B1526;
   }
@@ -30,8 +33,17 @@
   /* ---------- the room ---------- */
   .room{position:fixed;inset:0;z-index:0;overflow:hidden;
     background:
-      radial-gradient(120% 92% at 50% 2%, #7E1A44 0%, #5C1232 26%, #400E24 58%, #23060E 100%),
-      #23060E}
+      radial-gradient(78% 62% at 50% 46%, rgba(255,148,96,.20), rgba(255,148,96,0) 70%),
+      radial-gradient(120% 96% at 50% 0%, #6E1436 0%, #4C0F29 26%, #2C0817 60%, #12030A 100%),
+      #12030A}
+  /* champagne light falling from one side */
+  .room::before{content:"";position:absolute;inset:-20%;pointer-events:none;
+    background:linear-gradient(104deg,
+      rgba(255,240,196,.24) 0%, rgba(255,232,180,.10) 22%,
+      rgba(255,232,180,.02) 42%, rgba(255,232,180,0) 62%);
+    mix-blend-mode:screen;animation:sidelight 21s ease-in-out infinite}
+  @keyframes sidelight{0%,100%{transform:translateX(-4%) rotate(-1deg);opacity:.75}
+    50%{transform:translateX(5%) rotate(1deg);opacity:1}}
   .room::after{content:"";position:absolute;inset:0;
     background:radial-gradient(48% 38% at 50% 46%, rgba(255,182,116,.22), rgba(255,150,110,0) 72%);
     mix-blend-mode:screen;animation:breathe 13s ease-in-out infinite}
@@ -72,21 +84,24 @@
     background:
       radial-gradient(130% 100% at 26% 4%, #FFFDF6 0%, var(--cream) 46%, #F2E5CB 100%);
     box-shadow:
-      0 60px 120px -40px rgba(10,2,8,.85),
-      0 26px 60px -24px rgba(10,2,8,.7),
-      0 0 0 1px rgba(255,255,255,.5) inset,
-      0 0 90px rgba(255,214,158,.22) inset}
+      0 60px 120px -40px rgba(8,1,6,.9),
+      0 26px 60px -24px rgba(8,1,6,.75),
+      0 0 0 1px rgba(243,223,168,.55) inset,
+      0 0 0 2px rgba(255,248,226,.35) inset,
+      0 0 90px rgba(255,226,170,.26) inset,
+      0 0 60px rgba(243,223,168,.16)}
   /* fine double border, embossed */
   .card::before{content:"";position:absolute;inset:clamp(9px,1.4vw,16px);
-    border:1px solid rgba(160,118,58,.55);border-radius:1px;
+    border:1px solid rgba(201,162,74,.85);border-radius:1px;
     box-shadow:
-      inset 0 0 0 3px rgba(255,255,255,.55),
-      inset 0 0 0 4px rgba(176,134,66,.30),
-      0 0 0 1px rgba(255,255,255,.55);
+      inset 0 0 0 3px rgba(255,252,240,.7),
+      inset 0 0 0 4px rgba(232,200,132,.55),
+      0 0 0 1px rgba(255,248,226,.8),
+      0 0 18px rgba(243,223,168,.28);
     pointer-events:none;z-index:3}
   /* light falling across the paper */
   .card::after{content:"";position:absolute;inset:-30% -60%;z-index:2;pointer-events:none;
-    background:linear-gradient(102deg, rgba(255,255,255,0) 34%, rgba(255,255,255,.5) 47%, rgba(255,246,222,.28) 53%, rgba(255,255,255,0) 66%);
+    background:linear-gradient(102deg, rgba(255,248,226,0) 32%, rgba(255,248,226,.62) 46%, rgba(243,223,168,.34) 53%, rgba(255,248,226,0) 67%);
     mix-blend-mode:soft-light;
     animation:sheen 17s ease-in-out infinite}
   @keyframes sheen{0%,100%{transform:translateX(-26%) rotate(0.001deg)}50%{transform:translateX(26%) rotate(0.001deg)}}
@@ -119,7 +134,8 @@
   .sealbtn:focus-visible{outline:2px solid rgba(184,145,47,.85);outline-offset:10px;border-radius:50%}
   .sealbtn .half{position:absolute;inset:0;display:block;border-radius:50%;
     background:radial-gradient(circle at 36% 28%, #D8455C 0%, #B32642 32%, #8A1630 66%, #5E0C1F 100%);
-    box-shadow:inset 0 2px 8px rgba(255,190,190,.35), inset 0 -6px 14px rgba(48,3,12,.55);
+    box-shadow:inset 0 2px 8px rgba(255,214,190,.45), inset 0 -6px 14px rgba(48,3,12,.55),
+      inset 0 0 0 2px rgba(243,223,168,.42);
     transition:transform 1.15s cubic-bezier(.3,.9,.2,1), opacity 1s ease .12s}
   .sealbtn .half.l{clip-path:polygon(0 0,52% 0,47% 17%,54% 32%,46% 48%,53% 64%,47% 81%,52% 100%,0 100%)}
   .sealbtn .half.r{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,47% 81%,53% 64%,46% 48%,54% 32%,47% 17%)}
@@ -226,7 +242,7 @@
       return s;
     }
     spriteGlow = mk([[0,'rgba(255,250,226,1)'],[.3,'rgba(255,226,160,.9)'],[.6,'rgba(233,203,132,.4)'],[1,'rgba(233,203,132,0)']]);
-    spriteInk  = mk([[0,'rgba(255,240,196,.98)'],[.22,'rgba(214,166,62,.95)'],[.5,'rgba(158,112,22,.55)'],[1,'rgba(150,104,20,0)']]);
+    spriteInk  = mk([[0,'rgba(255,252,236,1)'],[.20,'rgba(243,223,168,.98)'],[.45,'rgba(201,162,74,.62)'],[1,'rgba(160,118,38,0)']]);
   }
 
   function measureCard(){
@@ -455,6 +471,8 @@
     // lettering sparks on the paper
     ctx.globalCompositeOperation = 'source-over';
     var gx = Math.sin(t*0.00019)*5, gy = Math.cos(t*0.00016)*4;
+    var sweepX = CARD.x - CARD.w*0.3 + ((t*0.000115) % 1.6) * CARD.w;
+    var sweepW = CARD.w*0.22;
     for (var p2=0;p2<P.length;p2++){
       var p = P[p2];
       var tx = p.hx + gx + Math.sin(t*0.0012*p.sp + p.ph)*p.amp;
@@ -463,8 +481,11 @@
       p.vx *= 0.90; p.vy *= 0.90;
       p.x += p.vx*dt; p.y += p.vy*dt;
       var shim = 0.5 + 0.5*Math.sin(t*0.0021*p.sp*2 + p.ph*3);
-      var sz = p.size*(0.9+0.35*shim)*3.1;
-      ctx.globalAlpha = (0.42 + 0.58*shim) * p.a;
+      // a light travelling across the gold
+      var band = Math.abs(p.x - sweepX);
+      var lit = band < sweepW ? (1 - band/sweepW) : 0;
+      var sz = p.size*(0.9+0.35*shim)*(3.1 + 1.5*lit*lit);
+      ctx.globalAlpha = Math.min(1, (0.42 + 0.58*shim) * p.a * (1 + 1.15*lit*lit));
       ctx.drawImage(spriteInk, p.x-sz/2, p.y-sz/2, sz, sz);
     }
 
