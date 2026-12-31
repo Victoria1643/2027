@@ -318,11 +318,26 @@
     .pad:first-child{border-left:0}
     .num{font-size:clamp(58px,7vw,96px)}
   }
+  /* short viewports: phone in landscape, squat laptop windows. The whole sheet must fit. */
   @media (max-height:620px){
-    .bigdate{font-size:clamp(40px,10vw,72px)}
-    .num{font-size:clamp(30px,7vw,52px)}
-    .rule{margin:8px 0}
-    .head{margin-top:6px}
+    .desk{padding:8px 10px}
+    .page{min-height:0;padding:10px clamp(12px,3vw,24px) 8px}
+    .holes{display:none}
+    .head{margin-top:0}
+    .cal-top .sm{font-size:9px}
+    .bigdate{font-size:clamp(38px,10.5vh,64px)}
+    .date-row{margin:0 0 2px;gap:10px}
+    .date-meta{padding-bottom:4px;gap:1px}
+    .date-meta .sm{font-size:9px}
+    .rule{margin:6px 0}
+    .pads{padding-top:8px;gap:0;flex:1;align-content:center}
+    .pads::before{height:4px}
+    .num{font-size:clamp(26px,7.6vh,48px)}
+    .lbl{font-size:9px}
+    .stacklines{display:none}
+    .foot{padding-top:6px}
+    .foot .sm{font-size:8px}
+    .foot .sm.ar{font-size:9px}
   }
   @media (prefers-reduced-motion:reduce){
     .num.leaving{animation-duration:.01s}
