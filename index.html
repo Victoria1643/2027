@@ -493,7 +493,7 @@
     var shift = Math.max(0, top - 0.965);
     var us = [uSec + gap*3 - shift, uSec + gap*2 - shift, uSec + gap - shift, uSec - shift];
     us = us.map(function(u){ return Math.max(0.045, Math.min(0.965, u)); });
-    var size = Math.min(g.w*0.145, 52);
+    var size = Math.min(g.w*0.135, 50);
     var v = parts();
     gCount.items = [];
     var lb = document.getElementById('labels');
@@ -503,7 +503,7 @@
       var el = lb.children[i];
       if (el){
         el.style.left = p[0] + 'px';
-        el.style.top = (p[1] + size*0.40 + 19) + 'px';
+        el.style.top = (p[1] + size*0.40 + 23) + 'px';
       }
     }
     gCount.buildMask();
