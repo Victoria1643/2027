@@ -798,9 +798,9 @@
       var x = W*(0.06 + Math.random()*0.88);
       var y = H*(0.04 + Math.random()*0.92);
       var room = Math.min(x, W-x, y, H-y) - 14;
-      room = Math.min(room, rectDist(hr,x,y) - 30, rectDist(yr,x,y) - 26,
-                      rectDist(mr,x,y) - 26, rectDist(wr,x,y) - 24);
-      if (room > bestRoom){ bestRoom = room; best = [x, y, Math.min(2.2, room/55)]; }
+      room = Math.min(room, rectDist(hr,x,y) - 44, rectDist(yr,x,y) - 34,
+                      rectDist(mr,x,y) - 30, rectDist(wr,x,y) - 26);
+      if (room > bestRoom){ bestRoom = room; best = [x, y, Math.min(1.15, room/55)]; }
     }
     if (best && best[2] >= 0.5) return best;
     return null;
