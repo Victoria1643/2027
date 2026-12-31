@@ -15,6 +15,7 @@
     --cream:#F8F0DE;
     --gold:#C29345;
     --gold-lt:#F0DCA6;
+    --flapd:clamp(70px,20vw,34vh);
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -79,7 +80,7 @@
   .frame .d4{right:clamp(6px,1.2vw,14px);bottom:clamp(6px,1.2vw,14px)}
 
   /* ---------- the closed envelope: wine, full bleed ---------- */
-  .env{--flapd:clamp(70px,20vw,34vh);position:fixed;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity 1.5s ease;
+  .env{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity 1.5s ease;
     background:
       radial-gradient(96% 42% at 50% -6%, rgba(62,14,26,.6), rgba(20,5,10,0) 72%),
       linear-gradient(180deg,#1C050A 0%,#180409 26%,#1D060B 58%,#150408 100%)}
