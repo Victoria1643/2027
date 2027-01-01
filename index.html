@@ -37,6 +37,12 @@
   @media (max-aspect-ratio: 4/5){
     .plate{width:min(172vw, calc(100vh * 1.11852))}
   }
+  @media (min-aspect-ratio: 4/5){
+    .plate{width:min(1400px, max(100vw, calc(100vh * 1.11852)));
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+      mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+      -webkit-mask-composite:source-in;mask-composite:intersect}
+  }
   .sealhit{position:absolute;left:52.8%;top:75.2%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);
     border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
   .sealhit:focus-visible{outline:2px solid rgba(214,178,110,.8);outline-offset:5px}
@@ -259,7 +265,7 @@
 <canvas id="sparks"></canvas>
 <div class="refcard" id="refcard">
   <div class="plate">
-    <img src="assets/card4x.png" alt="An envelope sealed with red wax, with the words Open it above it" width="1208" height="1080" decoding="async">
+    <img src="assets/card4x.png" srcset="assets/card4x.png 1208w, assets/card-wide.png 2416w" sizes="100vw" alt="An envelope sealed with red wax, with the words Open it above it" width="1208" height="1080" decoding="async">
     <button class="sealhit" id="sealbtn" aria-label="Open the New Year card" aria-expanded="false"></button>
   </div>
 </div>
