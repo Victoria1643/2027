@@ -26,7 +26,7 @@
   }
 
   /* ---------- first page: her reference frame ---------- */
-  .refcard{position:fixed;inset:0;z-index:6;opacity:1;transition:opacity 1s ease;
+  .refcard{position:fixed;inset:0;height:100vh;height:100svh;z-index:6;opacity:1;transition:opacity 1s ease;
     background:linear-gradient(180deg,#25080F 0%,#24070E 40%,#21070D 58%,#1E060C 76%,#1A050B 100%)}
   .plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
     width:min(100vw, calc(100vh * 1.11852));aspect-ratio:302/270;
@@ -35,7 +35,7 @@
     -webkit-mask-composite:source-in;mask-composite:intersect}
   .plate img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
   @media (max-aspect-ratio: 4/5){
-    .plate{width:min(172vw, calc(100vh * 1.11852))}
+    .plate{width:min(172vw, calc(100svh * 1.11852))}
   }
   @media (min-aspect-ratio: 4/5){
     .plate{width:max(100vw, calc(100vh * 2.06));aspect-ratio:2/1;
@@ -265,7 +265,7 @@
   <div class="plate">
     <picture>
       <source media="(min-aspect-ratio: 4/5)" srcset="assets/card-wide2.png" sizes="100vw">
-      <img src="assets/card4x.png" srcset="assets/card4x.png 1208w, assets/card-wide.png 2416w" sizes="100vw" alt="An envelope sealed with red wax, with the words Open it above it" width="1208" height="1080" decoding="async">
+      <img src="assets/card4x.png" srcset="assets/card4x.png 1208w, assets/card-wide.png 2416w, assets/card-3x.png 3624w" sizes="(max-aspect-ratio: 4/5) 172vw, 100vw" alt="An envelope sealed with red wax, with the words Open it above it" width="1208" height="1080" decoding="async">
     </picture>
     <button class="sealhit" id="sealbtn" aria-label="Open the New Year card" aria-expanded="false"></button>
   </div>
