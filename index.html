@@ -35,7 +35,12 @@
     -webkit-mask-composite:source-in;mask-composite:intersect}
   .plate img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
   @media (max-aspect-ratio: 4/5){
-    .plate{width:min(172vw, calc(100svh * 1.11852))}
+    /* phone: her line at the top, envelope filling the rest of the screen and bleeding off
+       every edge. The artwork is cropped above "Open it" and its velvet body is carried on
+       below the seal, so the envelope never ends in the middle of the screen. */
+    .plate{width:max(100vw, min(172vw, 820px));aspect-ratio:1208/1700;top:0;transform:translateX(-50%);
+      -webkit-mask-image:none;mask-image:none}
+    .refcard .sealhit{left:53.3%;top:30.1%}
   }
   @media (min-aspect-ratio: 4/5){
     .plate{width:max(100vw, calc(100vh * 2.06));aspect-ratio:2/1;
@@ -273,6 +278,7 @@
 <div class="refcard" id="refcard">
   <div class="plate">
     <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/card-phone.png" sizes="172vw">
       <source media="(min-aspect-ratio: 4/5)" srcset="assets/card-wide2.png" sizes="100vw">
       <img src="assets/card4x.png" srcset="assets/card4x.png 1208w, assets/card-wide.png 2416w, assets/card-3x.png 3624w" sizes="(max-aspect-ratio: 4/5) 172vw, 100vw" alt="An envelope sealed with red wax, with the words Open it above it" width="1208" height="1080" decoding="async">
     </picture>
